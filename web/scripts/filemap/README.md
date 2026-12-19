@@ -1,6 +1,6 @@
 # File-map diagrams: how to build the next three
 
-Done: `amazon-java` (commit a3942e4). Component: `src/components/diagram/FileMapDiagram.tsx`.
+Done: all four projects (amazon-java a3942e4, youtube-java 25340e0, the two Playwright projects next).
 Data lives in `src/data/fileMaps.ts` (`fileMaps[slug]`); `ProjectPage.tsx` shows it in the Architecture
 section and falls back to the old flowchart for projects without an entry.
 
