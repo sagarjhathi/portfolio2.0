@@ -1,4 +1,3 @@
-import { lazy, Suspense, Component, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -7,25 +6,9 @@ import { GithubIcon, LinkedinIcon } from '@/components/icons'
 import { Reveal } from '@/components/fx/Reveal'
 import { profile } from '@/data/profile'
 import { asset } from '@/lib/assets'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
-
-const HeroScene = lazy(() => import('@/components/fx/HeroScene'))
-
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false }
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-  render() {
-    return this.state.failed ? null : this.props.children
-  }
-}
+import { PipelineDiagram } from '@/components/diagram/PipelineDiagram'
 
 export function Hero() {
-  const wide = useMediaQuery('(min-width: 1024px)')
-  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const showScene = wide && !reduce
-
   return (
     <section aria-labelledby="hero-title" className="relative scroll-mt-20">
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -84,15 +67,9 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {showScene && (
-          <div className="relative hidden h-[480px] lg:block" aria-hidden="true">
-            <SceneBoundary>
-              <Suspense fallback={null}>
-                <HeroScene />
-              </Suspense>
-            </SceneBoundary>
-          </div>
-        )}
+        <Reveal delay={0.15}>
+          <PipelineDiagram />
+        </Reveal>
       </div>
     </section>
   )

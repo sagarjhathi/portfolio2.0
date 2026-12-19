@@ -8,12 +8,10 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/portfolio2.0/',
   plugins: [react(), tailwindcss()],
   build: {
-    chunkSizeWarningLimit: 1000, // HeroScene (three.js) is lazy-loaded on large screens only
     rollupOptions: {
       output: {
         manualChunks(id: string) {
           if (!id.includes("node_modules")) return undefined
-          if (id.includes("three") || id.includes("@react-three")) return undefined
           if (id.includes("framer-motion") || id.includes("motion-dom") || id.includes("motion-utils")) return "motion"
           if (id.includes("@radix-ui") || id.includes("cmdk")) return "radix"
           if (id.includes("react-router")) return "router"
