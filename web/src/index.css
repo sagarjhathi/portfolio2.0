@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Dark is the original navy/teal look; light is a slate/teal variant.
+   All text/background pairs target WCAG AA (4.5:1 body, 3:1 large/UI). */
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --border: #cbd5e1;
+  --input: #94a3b8;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --accent: #ccfbf1;
+  --accent-foreground: #134e4a;
+  --ring: #0f766e;
+  --success: #15803d;
+  --destructive: #b91c1c;
+  --code-bg: #0f172a;
+  --code-fg: #e2e8f0;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a192f;
+  --foreground: #e6f1ff;
+  --card: #112240;
+  --card-foreground: #e6f1ff;
+  --popover: #0d1f3b;
+  --popover-foreground: #e6f1ff;
+  --muted: #16294a;
+  --muted-foreground: #a8b2d1;
+  --border: #2a3d63;
+  --input: #4a5f8a;
+  --primary: #64ffda;
+  --primary-foreground: #0a192f;
+  --accent: #123a4a;
+  --accent-foreground: #64ffda;
+  --ring: #64ffda;
+  --success: #4ade80;
+  --destructive: #fca5a5;
+  --code-bg: #07142a;
+  --code-fg: #ccd6f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-code: var(--code-bg);
+  --color-code-foreground: var(--code-fg);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.375rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Overlay / sheet / dialog animations (disabled for reduced motion) */
+@keyframes ui-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes ui-fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes ui-pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(.97) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
+@keyframes ui-pop-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1) } to { opacity: 0; transform: translate(-50%, -48%) scale(.97) } }
+@keyframes ui-slide-in-right { from { transform: translateX(100%) } to { transform: translateX(0) } }
+@keyframes ui-slide-out-right { from { transform: translateX(0) } to { transform: translateX(100%) } }
+
+.ui-overlay[data-state="open"] { animation: ui-fade-in .2s ease-out }
+.ui-overlay[data-state="closed"] { animation: ui-fade-out .15s ease-in }
+.ui-dialog[data-state="open"] { animation: ui-pop-in .2s ease-out }
+.ui-dialog[data-state="closed"] { animation: ui-pop-out .15s ease-in }
+.ui-sheet[data-state="open"] { animation: ui-slide-in-right .25s ease-out }
+.ui-sheet[data-state="closed"] { animation: ui-slide-out-right .2s ease-in }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-overlay, .ui-dialog, .ui-sheet { animation: none !important }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important }
+}
+
+/* cmdk */
+[cmdk-group-heading] {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+[cmdk-item][data-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
