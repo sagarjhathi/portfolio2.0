@@ -1,10 +1,11 @@
 // Regenerates public/assets/thumb-*.svg (1440x720, editorial monochrome). Run: node scripts/gen-thumbs.mjs
 // Each thumbnail shows the project's own flow in miniature. The nodes are a simplified copy of the `flows`
 // in src/data/projects.ts (facts only); keep them in step with that file.
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+const logoDir = join(dirname(fileURLToPath(import.meta.url)), 'logos')
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'assets')
 const INK = '#0b0b0c'
 const MUTED = '#52525b'
@@ -112,14 +113,21 @@ const projects = [
   },
 ]
 
+// Logos live in scripts/logos (Devicon, MIT). They are drawn in the thumbnail ink colour so the palette stays monochrome.
+const logo = (name, x, y, size) => {
+  const raw = readFileSync(join(logoDir, name.toLowerCase() + ".svg"), "utf8")
+  const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/ fill="[^"]*"/g, "").replace(/<path /g, `<path fill="${INK}" `)
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 128 128" aria-hidden="true">${inner}</svg>`
+}
+
 function render(p) {
-  // stack tag: one solid block per tool, joined by "+", directly under the title
+  // stack: one logo tile per tool, joined by "+", directly under the title
   let tx = 72
   const tag = p.stack.split(" + ").map((t, i) => {
-    const w = Math.round(t.length * 24.5 + 56)
-    const plus = i > 0 ? text(tx - 18, 432, "+", 40, MUTED, "middle") : ""
-    const g = plus + `<rect x="${tx}" y="372" width="${w}" height="76" rx="5" fill="${INK}"/><text x="${tx + w / 2}" y="424" text-anchor="middle" font-family="${SANS}" font-size="44" font-weight="700" letter-spacing="-0.5" fill="#fff">${esc(t)}</text>`
-    tx += w + 36
+    const size = 92
+    const plus = i > 0 ? text(tx - 20, 424, "+", 40, MUTED, "middle") : ""
+    const g = plus + `<rect x="${tx}" y="362" width="${size}" height="${size}" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>${logo(t, tx + 18, 380, 56)}`
+    tx += size + 40
     return g
   }).join("")
   let cx = 72
