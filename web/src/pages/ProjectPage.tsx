@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { GithubIcon } from '@/components/icons'
+import { GithubIcon, ToolIcon } from '@/components/icons'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink, PlayCircle } from 'lucide-react'
 import { PageTransition } from '@/components/fx/PageTransition'
@@ -81,7 +81,16 @@ function ProjectBody({ p }: { p: Project }) {
           <div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               {p.name}
-              <span className="block text-primary">{p.stack}</span>
+              <span className="mt-3 flex items-center gap-4 text-primary">
+                <span className="flex gap-2" aria-hidden="true">
+                  {p.stack.split(" + ").map((t) => (
+                    <span key={t} className="grid size-11 place-items-center rounded-md border-2 border-primary bg-card">
+                      <ToolIcon name={t} className="size-6" />
+                    </span>
+                  ))}
+                </span>
+                <span className="text-2xl font-semibold sm:text-3xl">{p.stack}</span>
+              </span>
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.lead}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -115,7 +124,10 @@ function ProjectBody({ p }: { p: Project }) {
             <ul aria-label="Main technologies" className="mt-5 flex flex-wrap gap-2">
               {p.badges.map((b) => (
                 <li key={b}>
-                  <Badge variant="mono">{b}</Badge>
+                  <Badge variant="mono" className="gap-1.5">
+                    <ToolIcon name={b} className="size-3.5" />
+                    {b}
+                  </Badge>
                 </li>
               ))}
             </ul>

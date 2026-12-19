@@ -1,9 +1,10 @@
 import type { SVGProps } from 'react'
 import { cn } from '@/lib/utils'
+import { logos } from './logos'
 
 /**
  * Small monochrome marks for the tools named in the profile and project data.
- * Simplified, hand-drawn glyphs (not the vendors' logos): 24px grid, one stroke weight, currentColor.
+ * Where a real logo exists (see logos.ts) it is used; otherwise a simplified hand-drawn glyph: 24px grid, one stroke weight, currentColor.
  */
 const base: SVGProps<SVGSVGElement> = {
   viewBox: '0 0 24 24',
@@ -160,7 +161,8 @@ export function toolKey(label: string): ToolKey | null {
   const s = label.toLowerCase()
   const rules: [RegExp, ToolKey][] = [
     [/ci\/cd/, 'pipeline'],
-    [/github actions|sharded/, 'actions'],
+    [/github actions/, 'actions'],
+    [/sharded/, 'pipeline'],
     [/github pages/, 'pages'],
     [/discord/, 'discord'],
     [/^github|\bgithub\b/, 'github'],
@@ -196,6 +198,17 @@ export function ToolIcon({ name, className, fallback = false }: { name: string; 
       <svg {...base} className={cn('shrink-0 opacity-70', className ?? 'size-4')}>
         <rect x="4.5" y="4.5" width="15" height="15" rx="3" />
         <path d="M12 12h.01" />
+      </svg>
+    )
+  }
+  const logo = logos[k]
+  if (logo) {
+    // real tool logo, single colour
+    return (
+      <svg viewBox="0 0 128 128" fill="currentColor" aria-hidden="true" focusable="false" className={cn("shrink-0", className ?? "size-4")}>
+        {logo.map((p, i) => (
+          <path key={i} d={p.d} {...(p.evenodd ? { fillRule: "evenodd", clipRule: "evenodd" } : {})} />
+        ))}
       </svg>
     )
   }
