@@ -6,6 +6,8 @@ import { PageTransition } from '@/components/fx/PageTransition'
 import { Reveal } from '@/components/fx/Reveal'
 import { CIBadge } from '@/components/ci/CIBadge'
 import { FlowDiagram } from '@/components/diagram/FlowDiagram'
+import { EntityDiagram } from '@/components/diagram/EntityDiagram'
+import { entities } from '@/data/entities'
 import { CodeBlock } from '@/components/code/CodeBlock'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -191,9 +193,11 @@ function ProjectBody({ p }: { p: Project }) {
         <section aria-labelledby="architecture" className="space-y-4">
           <H2 id="architecture" n="03">Architecture</H2>
           <p className="text-muted-foreground">{p.architectureIntro}</p>
-          {p.flows.filter((f) => f.section === 'architecture').map((f) => (
-            <FlowDiagram key={f.id} spec={f} />
-          ))}
+          {entities[p.slug] ? (
+            <EntityDiagram spec={entities[p.slug]} />
+          ) : (
+            p.flows.filter((f) => f.section === 'architecture').map((f) => <FlowDiagram key={f.id} spec={f} />)
+          )}
           <ol className="space-y-2">
             {p.architecture.map((a, i) => (
               <li key={a.name} className="flex gap-4 rounded-lg border bg-card p-4" style={{ marginLeft: `${Math.min(i, 3) * 0.75}rem` }}>

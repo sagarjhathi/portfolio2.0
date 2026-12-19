@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 const cases = [
-  { slug: 'amazon-java', ci: 'How an Amazon (Java) test run flows through CI (scrollable)', extra: 'Layers of the Amazon (Java) framework (scrollable)' },
+  { slug: 'amazon-java', ci: 'How an Amazon (Java) test run flows through CI (scrollable)', extra: 'Classes of the Amazon (Java) framework (scrollable)' },
   { slug: 'amazon-playwright', ci: 'How an Amazon (Playwright) test run flows through CI (scrollable)' },
   { slug: 'youtube-java', ci: 'How a YouTube (Java) test run flows through CI (scrollable)', extra: 'How a YouTube (Java) locale gets its verdict (scrollable)' },
   { slug: 'youtube-playwright', ci: 'How a YouTube (Playwright) test run flows through CI (scrollable)', extra: 'How a YouTube (Playwright) language gets its result (scrollable)' },
