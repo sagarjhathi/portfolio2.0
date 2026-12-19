@@ -44,11 +44,10 @@ export function Skills() {
           <Reveal key={c.id} delay={i * 0.04} className={cat !== 'all' ? 'md:col-span-2 lg:col-span-3' : undefined}>
             <Card className="h-full overflow-hidden">
               <CardHeader className="gap-1 pb-4">
-                <p className="eyebrow flex justify-between" aria-hidden="true">
-                  <span>stack / {c.id}</span>
-                  <span>{String(c.items.length).padStart(2, '0')}</span>
-                </p>
-                <CardTitle>{c.title}</CardTitle>
+                <div className="flex items-baseline justify-between gap-3">
+                  <CardTitle>{c.title}</CardTitle>
+                  <span className="eyebrow" aria-hidden="true">{c.items.length} skills</span>
+                </div>
                 <CardDescription>{c.blurb}</CardDescription>
               </CardHeader>
               <ul className="border-t">

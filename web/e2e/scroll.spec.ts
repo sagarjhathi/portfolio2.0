@@ -16,12 +16,6 @@ test('scroll progress line is hidden for reduced motion', async ({ page }) => {
   await expect(page.getByTestId('scroll-progress')).toHaveCount(0)
 })
 
-test('home sections carry numbered mono labels', async ({ page }) => {
-  await page.goto('./')
-  await expect(page.locator('#about .eyebrow')).toHaveText('01 / about')
-  await expect(page.locator('#contact .eyebrow')).toHaveText('05 / contact')
-})
-
 test('route change lands at the top with focus on the page h1', async ({ page }) => {
   await page.goto('./#projects')
   await page.locator('#projects').scrollIntoViewIfNeeded()

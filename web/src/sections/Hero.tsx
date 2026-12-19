@@ -13,14 +13,14 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative scroll-mt-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-20">
         <div className="min-w-0">
-          <Reveal>
+          <Reveal intro>
             <p className="font-mono text-primary">{profile.heroIntro}</p>
             <h1 id="hero-title" className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
               {profile.name}.
             </h1>
             <p className="mt-3 text-2xl font-semibold text-muted-foreground sm:text-3xl">{profile.tagline}</p>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal intro delay={0.1}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{profile.heroDescription}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button size="lg" asChild>
@@ -70,7 +70,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.15} className="min-w-0">
+        <Reveal intro delay={0.2} className="min-w-0">
           <PipelineDiagram />
         </Reveal>
       </div>

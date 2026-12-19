@@ -173,13 +173,11 @@
   color: var(--accent-foreground);
 }
 
-/* Mono eyebrow caption above headings: "01 / about" */
+/* Small mono caption for real metadata (a domain, a count), not for decoration */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 

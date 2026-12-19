@@ -109,12 +109,12 @@ export function Projects() {
         <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">No project uses that combination. Try another filter.</p>
       ) : (
         <div className="flex flex-col gap-20">
-          {groups.map((g, gi) => (
+          {groups.map((g) => (
             <section key={g.family} aria-labelledby={`group-${g.family}`}>
               <Reveal>
                 <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b pb-5">
                   <div>
-                    <p className="eyebrow">{String(gi + 1).padStart(2, "0")} / {g.family === "amazon" ? "amazon.in" : "youtube"}</p>
+                    <p className="eyebrow">{g.family === "amazon" ? "amazon.in" : "youtube.com"}</p>
                     <h3 id={`group-${g.family}`} className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">{families[g.family].name}</h3>
                   </div>
                   <p className="max-w-xl text-sm text-muted-foreground sm:text-right">{families[g.family].intro}</p>
