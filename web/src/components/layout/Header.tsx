@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { ThemeToggle } from './ThemeToggle'
+import { ScrollProgress } from './ScrollProgress'
 import { profile } from '@/data/profile'
 import { sectionIds, sections } from '@/data/nav'
 import { useActiveSection } from '@/hooks/useActiveSection'
@@ -89,6 +90,9 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
           </Sheet>
         </div>
       </div>
+      <ScrollProgress />
     </header>
   )
 }
+
+

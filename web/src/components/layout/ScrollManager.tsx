@@ -1,33 +1,84 @@
 import { useEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 
-/** Scrolls to #hash targets, resets scroll on route change, and moves focus to <main> for screen readers. */
+// scroll offsets per history entry, so Back returns to where you were on the home page
+const positions = new Map<string, number>()
+
+/**
+ * - saves scroll per history entry and restores it on Back/Forward
+ * - scrolls to #hash targets (honours scroll-margin under the sticky header)
+ * - on a real route change: scrolls to top and moves focus to the page <h1> (falls back to <main>)
+ */
 export function ScrollManager() {
-  const { pathname, hash } = useLocation()
-  const first = useRef(true)
+  const { pathname, hash, key } = useLocation()
+  const navType = useNavigationType()
+  const keyRef = useRef(key)
+  const prevPath = useRef<string | null>(null)
 
   useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => positions.set(keyRef.current, window.scrollY))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  useEffect(() => {
+    keyRef.current = key
+    const routeChanged = prevPath.current !== null && prevPath.current !== pathname
+    const firstLoad = prevPath.current === null
+    prevPath.current = pathname
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth'
+    const behavior: ScrollBehavior = reduce || firstLoad || routeChanged ? 'instant' : 'smooth'
+    const saved = navType === 'POP' ? positions.get(key) : undefined
     let tries = 0
     let raf = 0
+
     const go = () => {
+      if (saved !== undefined) {
+        window.scrollTo({ top: saved, behavior: 'instant' })
+        // content may still be mounting (lazy routes, reveal): retry until the page is tall enough
+        if (Math.abs(window.scrollY - saved) > 2 && tries++ < 40) raf = requestAnimationFrame(go)
+        return
+      }
       if (hash) {
         const el = document.getElementById(decodeURIComponent(hash.slice(1)))
         if (el) {
-          el.scrollIntoView({ behavior: first.current ? 'auto' : behavior, block: 'start' })
+          el.scrollIntoView({ behavior, block: 'start' })
           return
         }
-        if (tries++ < 20) raf = requestAnimationFrame(go)
+        if (tries++ < 40) raf = requestAnimationFrame(go)
         return
       }
-      window.scrollTo({ top: 0, behavior: 'auto' })
+      window.scrollTo({ top: 0, behavior: 'instant' })
     }
     go()
-    if (!first.current && !hash) document.getElementById('main')?.focus({ preventScroll: true })
-    first.current = false
-    return () => cancelAnimationFrame(raf)
-  }, [pathname, hash])
+
+    let focusRaf = 0
+    if (routeChanged) {
+      let n = 0
+      const focusHeading = () => {
+        const h1 = document.querySelector<HTMLElement>('main h1')
+        if (h1) {
+          h1.setAttribute('tabindex', '-1')
+          h1.focus({ preventScroll: true })
+        } else if (n++ < 90) focusRaf = requestAnimationFrame(focusHeading)
+        else document.getElementById('main')?.focus({ preventScroll: true })
+      }
+      focusHeading()
+    }
+    return () => {
+      cancelAnimationFrame(raf)
+      cancelAnimationFrame(focusRaf)
+    }
+  }, [pathname, hash, key, navType])
 
   return null
 }
