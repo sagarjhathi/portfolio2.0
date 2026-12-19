@@ -50,15 +50,21 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
         <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} loading="lazy" decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-video w-full object-cover" />
       </Link>
       <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="flex flex-wrap gap-2">
-          <Badge>{p.framework}</Badge>
-          <Badge variant="outline">{p.language}</Badge>
-        </div>
         <h3 className="text-xl font-semibold leading-snug">
           <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition} className="underline-offset-4 decoration-1 hover:underline group-hover:underline group-focus-within:underline">
-            {p.cardTitle}
+            {p.name}
+            <span className="sr-only"> ({p.stack})</span>
           </Link>
         </h3>
+        <p className="-mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-sm font-medium" aria-hidden="true">{p.stack.split(" + ").map((t, i) => (
+                <span key={t} className="inline-flex items-center gap-1.5">
+                  {i > 0 && <span aria-hidden="true" className="text-muted-foreground">+</span>}
+                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary px-2.5 py-1 text-primary-foreground">
+                    <ToolIcon name={t} className="size-3.5" />
+                    {t}
+                  </span>
+                </span>
+              ))}</p>
         <p className="text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
         <ul aria-label="Key technologies" className="flex flex-wrap gap-1.5">
           {p.badges.map((b) => (
