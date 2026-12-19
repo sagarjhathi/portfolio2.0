@@ -5,6 +5,7 @@ import { Reveal } from '@/components/fx/Reveal'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { skills, skillsIntro, type SkillItem } from '@/data/profile'
 import { projects } from '@/data/projects'
+import { ToolIcon } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 export function Skills() {
@@ -41,28 +42,33 @@ export function Skills() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.04} className={cat !== 'all' ? 'md:col-span-2 lg:col-span-3' : undefined}>
-            <Card className="h-full">
-              <CardHeader>
+            <Card className="h-full overflow-hidden">
+              <CardHeader className="gap-1 pb-4">
+                <p className="eyebrow flex justify-between" aria-hidden="true">
+                  <span>stack / {c.id}</span>
+                  <span>{String(c.items.length).padStart(2, '0')}</span>
+                </p>
                 <CardTitle>{c.title}</CardTitle>
                 <CardDescription>{c.blurb}</CardDescription>
               </CardHeader>
-              <ul className="flex flex-wrap gap-2 p-5 pt-0">
+              <ul className="border-t">
                 {c.items.map((it) => {
                   const on = picked?.cat === c.id && picked.item.name === it.name
                   return (
-                    <li key={it.name}>
+                    <li key={it.name} className="border-b last:border-b-0">
                       <button
                         type="button"
                         aria-pressed={on}
                         onClick={() => setPicked(on ? null : { cat: c.id, item: it })}
                         title={it.note}
                         className={cn(
-                          'rounded-md border px-2.5 py-1.5 text-left text-sm transition-colors',
-                          on ? 'border-primary bg-accent text-accent-foreground' : 'bg-muted text-foreground hover:border-primary',
+                          'flex w-full items-center gap-3 px-5 py-2.5 text-left text-sm transition-colors focus-visible:-outline-offset-2',
+                          on ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
                         )}
                       >
-                        {it.name}
-                        {it.note && <span className="ml-1.5 text-xs text-muted-foreground">{it.note}</span>}
+                        <ToolIcon name={it.name} fallback className="size-4" />
+                        <span className="font-medium">{it.name}</span>
+                        {it.note && <span className={cn('ml-auto font-mono text-xs', on ? 'text-primary-foreground' : 'text-muted-foreground')}>{it.note}</span>}
                       </button>
                     </li>
                   )
@@ -94,3 +100,5 @@ export function Skills() {
     </Section>
   )
 }
+
+

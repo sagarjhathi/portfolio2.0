@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { GithubIcon, LinkedinIcon } from '@/components/icons'
+import { GithubIcon, LinkedinIcon, ToolIcon } from '@/components/icons'
 import { Reveal } from '@/components/fx/Reveal'
 import { profile } from '@/data/profile'
 import { asset } from '@/lib/assets'
@@ -37,7 +37,10 @@ export function Hero() {
             <ul aria-label="Main stack" className="mt-8 flex flex-wrap gap-2">
               {profile.heroStack.map((s) => (
                 <li key={s}>
-                  <Badge variant="mono">{s}</Badge>
+                  <Badge variant="mono" className="gap-1.5 py-1">
+                    <ToolIcon name={s} />
+                    {s}
+                  </Badge>
                 </li>
               ))}
             </ul>
@@ -74,3 +77,5 @@ export function Hero() {
     </section>
   )
 }
+
+

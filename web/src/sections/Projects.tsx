@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { GithubIcon } from '@/components/icons'
+import { GithubIcon, ToolIcon } from '@/components/icons'
+import { markViewTransition } from '@/lib/viewTransition'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { Section } from './Section'
@@ -38,9 +39,9 @@ function FilterGroup<T extends string>({ label, options, value, onChange }: { la
 
 function ProjectCard({ p }: { p: Project }) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden">
-      <Link to={`/projects/${p.slug}`} aria-label={`${p.name}, ${p.stack}: project details`} tabIndex={-1} className="block border-b bg-muted">
-        <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
+    <Card className="group flex h-full flex-col overflow-hidden transition-colors hover:border-primary focus-within:border-primary">
+      <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition} aria-label={`${p.name}, ${p.stack}: project details`} tabIndex={-1} className="block overflow-hidden border-b bg-muted">
+        <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} loading="lazy" decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-video w-full object-cover" />
       </Link>
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex flex-wrap gap-2">
@@ -48,7 +49,7 @@ function ProjectCard({ p }: { p: Project }) {
           <Badge variant="outline">{p.language}</Badge>
         </div>
         <h3 className="text-xl font-semibold leading-snug">
-          <Link to={`/projects/${p.slug}`} className="hover:text-primary">
+          <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition} className="underline-offset-4 decoration-1 hover:underline group-hover:underline group-focus-within:underline">
             {p.cardTitle}
           </Link>
         </h3>
@@ -56,7 +57,10 @@ function ProjectCard({ p }: { p: Project }) {
         <ul aria-label="Key technologies" className="flex flex-wrap gap-1.5">
           {p.badges.map((b) => (
             <li key={b}>
-              <Badge variant="mono">{b}</Badge>
+              <Badge variant="mono" className="gap-1.5">
+                <ToolIcon name={b} className="size-3.5" />
+                {b}
+              </Badge>
             </li>
           ))}
         </ul>
@@ -65,8 +69,8 @@ function ProjectCard({ p }: { p: Project }) {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button size="sm" asChild>
-            <Link to={`/projects/${p.slug}`}>
-              Details <ArrowRight className="size-4" aria-hidden="true" />
+            <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition}>
+              Details <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
             </Link>
           </Button>
           <Button size="sm" variant="secondary" asChild>
@@ -115,3 +119,5 @@ export function Projects() {
     </Section>
   )
 }
+
+
