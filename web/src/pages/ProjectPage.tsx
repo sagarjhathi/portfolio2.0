@@ -193,11 +193,12 @@ function ProjectBody({ p }: { p: Project }) {
         <section aria-labelledby="architecture" className="space-y-4">
           <H2 id="architecture" n="03">Architecture</H2>
           <p className="text-muted-foreground">{p.architectureIntro}</p>
-          {fileMaps[p.slug] ? (
-            <FileMapDiagram spec={fileMaps[p.slug]} />
-          ) : (
-            p.flows.filter((f) => f.section === 'architecture').map((f) => <FlowDiagram key={f.id} spec={f} />)
-          )}
+          {fileMaps[p.slug] && <FileMapDiagram spec={fileMaps[p.slug]} />}
+          {p.flows
+            .filter((f) => f.section === 'architecture' && !(fileMaps[p.slug] && f.id === 'layers'))
+            .map((f) => (
+              <FlowDiagram key={f.id} spec={f} />
+            ))}
           <ol className="space-y-2">
             {p.architecture.map((a, i) => (
               <li key={a.name} className="flex gap-4 rounded-lg border bg-card p-4" style={{ marginLeft: `${Math.min(i, 3) * 0.75}rem` }}>

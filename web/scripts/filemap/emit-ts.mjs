@@ -1,21 +1,18 @@
+// usage: node emit-ts.mjs <out.json> <src/data/fileMaps.ts> <slug> <title> <desc> <note>
+// Merges one project's entry into fileMaps.ts (keeps the entries already there).
 import fs from 'fs'
-const d=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
-const g=d.groups.map(([id,label])=>({id,label}));
-const ts=`import type { FileMapSpec } from '@/components/diagram/FileMapDiagram'
-
-// File-level architecture maps. Files and links are generated from each project's real source: every class,
-// its extends/implements, and the other project classes it references.
-export const fileMaps: Record<string, FileMapSpec> = {
-  'amazon-java': {
-    title: 'Files of the Amazon (Java) framework',
-    desc: 'Forty source files in six groups: tests, setup and inputs, flows, pages and safety, utilities and infrastructure. Tests call flows, flows use page objects and SafeActions, and everything sits on DriverManager and ConfigManager.',
-    caption: 'files.diagram',
-    range: '40 files · ${d.rel.length} links',
-    groups: ${JSON.stringify(g)},
-    nodes: ${JSON.stringify(d.nodes)},
-    relations: ${JSON.stringify(d.rel)},
-    note: 'Not drawn, to keep the lines readable: nearly every file uses LoggerUtility and ConfigManager, and every page object and flow extends BasePage (shown on each file as its extends label).',
-  },
+const [, , json, target, slug, title, desc, note] = process.argv
+const d = JSON.parse(fs.readFileSync(json, 'utf8'))
+const entry = {
+  title, desc, caption: 'files.diagram', range: `${d.nodes.length} files · ${d.rel.length} links`,
+  groups: d.groups.map(([id, label]) => ({ id, label })), nodes: d.nodes, relations: d.rel, note,
 }
-`
-fs.writeFileSync(process.argv[3],ts)
+const head = `import type { FileMapSpec } from '@/components/diagram/FileMapDiagram'\n\n// File-level architecture maps, generated from each project's real source (scripts/filemap).\nexport const fileMaps: Record<string, FileMapSpec> = {\n`
+let existing = {}
+if (fs.existsSync(target)) {
+  const m = fs.readFileSync(target, 'utf8').match(/fileMaps[^=]*=\s*(\{[\s\S]*\})\s*$/)
+  if (m) existing = Function(`return (${m[1]})`)()
+}
+existing[slug] = entry
+const body = Object.entries(existing).map(([k, v]) => `  '${k}': ${JSON.stringify(v)},`).join('\n')
+fs.writeFileSync(target, head + body + '\n}\n')
