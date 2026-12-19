@@ -10,7 +10,7 @@ export const DialogTitle = DialogPrimitive.Title
 export const DialogDescription = DialogPrimitive.Description
 
 export function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return <DialogPrimitive.Overlay className={cn('ui-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-sm', className)} {...props} />
+  return <DialogPrimitive.Overlay className={cn('ui-overlay fixed inset-0 z-50 bg-black/60', className)} {...props} />
 }
 
 export function DialogContent({
@@ -24,7 +24,7 @@ export function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          'ui-dialog fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-popover p-6 text-popover-foreground shadow-2xl',
+          'ui-dialog fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-popover p-6 text-popover-foreground',
           className,
         )}
         {...props}

@@ -16,7 +16,7 @@ export function SheetContent({ className, children, ...props }: React.ComponentP
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          'ui-sheet fixed inset-y-0 right-0 z-50 flex h-full w-[min(20rem,85vw)] flex-col gap-6 border-l bg-popover p-6 text-popover-foreground shadow-2xl',
+          'ui-sheet fixed inset-y-0 right-0 z-50 flex h-full w-[min(20rem,85vw)] flex-col gap-6 border-l bg-popover p-6 text-popover-foreground',
           className,
         )}
         {...props}

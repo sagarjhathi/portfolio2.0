@@ -11,7 +11,7 @@ export function TooltipContent({ className, sideOffset = 6, ...props }: React.Co
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         sideOffset={sideOffset}
-        className={cn('z-50 rounded-md border bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-md', className)}
+        className={cn('z-50 rounded-md border bg-popover px-2.5 py-1.5 text-xs text-popover-foreground', className)}
         {...props}
       />
     </TooltipPrimitive.Portal>
