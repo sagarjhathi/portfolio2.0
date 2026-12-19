@@ -97,7 +97,7 @@ export function Projects() {
     .filter((g) => g.items.length > 0)
 
   return (
-    <Section id="projects" wide title="Some Things I've Built" intro="Four automation frameworks, each with a public repository and a live CI report.">
+    <Section id="projects" title="Some Things I've Built" intro="Four automation frameworks, each with a public repository and a live CI report.">
       <div className="mb-10 flex flex-col gap-3">
         <FilterGroup label="Tool" options={frameworks} value={fw} onChange={setFw} />
         <FilterGroup label="Language" options={languages} value={lang} onChange={setLang} />
