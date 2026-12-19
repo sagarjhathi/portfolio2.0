@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
+<script>
+  // GitHub Pages SPA fallback: stash the requested path and bounce to the app root.
+  var base = '/portfolio2.0/';
+  var p = location.pathname, rest = p.indexOf(base) === 0 ? p.slice(base.length) : p.replace(/^\//, '');
+  sessionStorage.setItem('spa-redirect', rest + location.search + location.hash);
+  location.replace(base);
+</script></head><body><a href="/portfolio2.0/">Continue to the portfolio</a></body></html>
