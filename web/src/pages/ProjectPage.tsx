@@ -119,7 +119,7 @@ function ProjectBody({ p }: { p: Project }) {
               ))}
             </ul>
           </div>
-          <a href={p.ciReportUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the live report for ${p.name} (${p.stack}), opens in a new tab`} className="block overflow-hidden rounded-lg border shadow-lg">
+          <a href={p.ciReportUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the live report for ${p.name} (${p.stack}), opens in a new tab`} className="block overflow-hidden rounded-lg border">
             <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} decoding="async" className="aspect-video w-full object-cover" />
           </a>
         </div>
@@ -247,6 +247,20 @@ function ProjectBody({ p }: { p: Project }) {
               The same scenarios are also built with {other.stack}. <Link className="text-primary underline underline-offset-2" to={`/projects/${other.slug}`}>See that version</Link>.
             </p>
           )}
+          <figure className="overflow-hidden rounded-lg border">
+            <figcaption className="flex items-center justify-between border-b bg-muted px-4 py-2 font-mono text-xs text-muted-foreground">
+              <span>stacks.diff</span>
+              <span>selenium..playwright</span>
+            </figcaption>
+            <pre tabIndex={0} aria-label="Selenium versus Playwright, first rows of the comparison" className="overflow-x-auto bg-card p-4 font-mono text-[13px] leading-6">
+              {rows.slice(0, 4).map((r) => (
+                <span key={r.label} className="block">
+                  <span className="block whitespace-pre-wrap text-destructive">{`- ${r.label}: ${r.selenium}`}</span>
+                  <span className="block whitespace-pre-wrap text-success">{`+ ${r.label}: ${r.playwright}`}</span>
+                </span>
+              ))}
+            </pre>
+          </figure>
           <div className="overflow-x-auto rounded-lg border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Java and Playwright comparison table">
             <table className="w-full min-w-[32rem] text-left text-sm">
               <caption className="sr-only">Java and Selenium compared with Playwright and TypeScript</caption>
