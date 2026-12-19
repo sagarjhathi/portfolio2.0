@@ -121,7 +121,7 @@ function ProjectBody({ p }: { p: Project }) {
             </ul>
           </div>
           <a href={p.ciReportUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the live report for ${p.name} (${p.stack}), opens in a new tab`} className="block overflow-hidden rounded-lg border">
-            <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-video w-full object-cover" />
+            <img src={asset(p.thumb)} alt={p.thumbAlt} width={1680} height={720} decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-[7/3] w-full object-cover" />
           </a>
         </div>
         <dl className="mt-10 grid grid-cols-2 gap-4 rounded-lg border bg-card p-5 sm:grid-cols-4">

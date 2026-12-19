@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Amazon filter automation with Playwright and TypeScript">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 720" role="img" aria-label="Amazon filter automation with Playwright and TypeScript">
   <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#0b0b0c" fill-opacity="0.13"/></pattern></defs>
-  <rect width="1280" height="720" fill="#fff"/>
-  <rect width="1280" height="720" fill="url(#dots)"/>
-  <rect x="24.5" y="24.5" width="1231" height="671" rx="6" fill="none" stroke="#d4d4d8"/>
-  <text x="72" y="96" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">amazon.in · filters</text><text x="1208" y="96" text-anchor="end" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">portfolio..project</text>
-  <line x1="72" y1="120" x2="1208" y2="120" stroke="#d4d4d8"/>
+  <rect width="1680" height="720" fill="#fff"/>
+  <rect width="1680" height="720" fill="url(#dots)"/>
+  <rect x="24.5" y="24.5" width="1631" height="671" rx="6" fill="none" stroke="#d4d4d8"/>
+  <text x="72" y="96" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">amazon.in · filters</text><text x="1608" y="96" text-anchor="end" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">portfolio..project</text>
+  <line x1="72" y1="120" x2="1608" y2="120" stroke="#d4d4d8"/>
   <g font-family="'Inter','Segoe UI',Arial,sans-serif" fill="#0b0b0c" font-weight="800" font-size="86" letter-spacing="-2">
     <text x="72" y="228">Amazon Filter</text>
     <text x="72" y="322">Automation</text>
   </g>
-  <rect x="72" y="352" width="559" height="64" rx="4" fill="#0b0b0c"/>
-  <text x="94" y="397" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-0.5" fill="#fff">Playwright + TypeScript</text>
-  <rect x="72" y="432" width="180" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="162" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">TypeScript</text><rect x="266" y="432" width="180" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="356" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Playwright</text><rect x="460" y="432" width="122.5" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="521.25" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Allure</text>
-  <text x="72" y="564" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ 4 parallel CI shards</text><text x="72" y="608" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Page objects + flows</text><text x="72" y="652" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Soft assertions</text>
-  <g transform="translate(740 150)">
+  <rect x="594" y="258" width="476" height="68" rx="4" fill="#0b0b0c"/>
+  <text x="616" y="306" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="-0.5" fill="#fff">Playwright + TypeScript</text>
+  <rect x="72" y="384" width="180" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="162" y="418" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">TypeScript</text><rect x="266" y="384" width="180" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="356" y="418" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Playwright</text><rect x="460" y="384" width="122.5" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="521.25" y="418" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Allure</text>
+  <text x="72" y="508" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ 4 parallel CI shards</text><text x="72" y="552" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Page objects + flows</text><text x="72" y="596" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Soft assertions</text>
+  <g transform="translate(1138 150)">
     <rect width="470" height="470" rx="6" fill="#fff" stroke="#d4d4d8"/>
     <path d="M0 6a6 6 0 0 1 6-6h458a6 6 0 0 1 6 6v46H0z" fill="#f4f4f5"/>
     <line x1="0" y1="52" x2="470" y2="52" stroke="#d4d4d8"/>

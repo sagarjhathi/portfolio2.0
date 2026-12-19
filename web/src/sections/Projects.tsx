@@ -47,7 +47,7 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
         <span>{p.slug}</span>
       </div>
       <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition} aria-label={`${p.name}, ${p.stack}: project details`} tabIndex={-1} className="block overflow-hidden border-b">
-        <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} loading="lazy" decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-video w-full object-cover" />
+        <img src={asset(p.thumb)} alt={p.thumbAlt} width={1680} height={720} loading="lazy" decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-[7/3] w-full object-cover" />
       </Link>
       <div className="flex flex-1 flex-col gap-4 p-5">
         <h3 className="text-xl font-semibold leading-snug">
@@ -107,7 +107,7 @@ export function Projects() {
   const shown = projects.filter((p) => (fw === 'All' || p.framework === fw) && (lang === 'All' || p.language === lang))
 
   return (
-    <Section id="projects" title="Some Things I've Built" intro="Four automation frameworks, each with a public repository and a live CI report.">
+    <Section id="projects" wide title="Some Things I've Built" intro="Four automation frameworks, each with a public repository and a live CI report.">
       <div className="mb-8 flex flex-col gap-3">
         <FilterGroup label="Tool" options={frameworks} value={fw} onChange={setFw} />
         <FilterGroup label="Language" options={languages} value={lang} onChange={setLang} />
