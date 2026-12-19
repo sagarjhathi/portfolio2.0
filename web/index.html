@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sagar Hathi | Software Test Engineer</title>
+    <meta name="description" content="Portfolio of Sagar Hathi, a Software Test Engineer specializing in test automation, frameworks, and CI/CD." />
+    <link rel="canonical" href="https://sagarjhathi.github.io/portfolio2.0/" />
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sagar Hathi | Software Test Engineer" />
+    <meta property="og:description" content="Portfolio of Sagar Hathi, a Software Test Engineer specializing in test automation, frameworks, and CI/CD." />
+    <meta property="og:url" content="https://sagarjhathi.github.io/portfolio2.0/" />
+    <meta property="og:image" content="https://sagarjhathi.github.io/portfolio2.0/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sagar Hathi, Software Test Engineer: Java, Selenium, Playwright and TypeScript automation projects" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sagar Hathi | Software Test Engineer" />
+    <meta name="twitter:description" content="Portfolio of Sagar Hathi, a Software Test Engineer specializing in test automation, frameworks, and CI/CD." />
+    <meta name="twitter:image" content="https://sagarjhathi.github.io/portfolio2.0/assets/og-image.png" />
+
+    <link rel="preload" as="font" type="font/woff2" href="%BASE_URL%fonts/geist-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="%BASE_URL%fonts/geist-mono-latin-wght-normal.woff2" crossorigin />
+    <script>
+      // No-flash theme: same localStorage key ("theme") the app reads.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          var r = document.documentElement;
+          r.classList.toggle('dark', t === 'dark');
+          r.dataset.theme = t;
+          r.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

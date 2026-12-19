@@ -9,37 +9,6 @@ const fadeTags = document.querySelectorAll('.fade-in-up');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
-// --- 0. Setup Global Effects (Spotlight) ---
-function initSpotlight() {
-    // Create the spotlight overlay
-    const spotlight = document.createElement('div');
-    spotlight.classList.add('spotlight-overlay');
-    document.body.appendChild(spotlight);
-
-    // Initial Mouse Position
-    let mouseX = 0;
-    let mouseY = 0;
-
-    // Track Mouse
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        // Update CSS Variables for the gradient position
-        document.documentElement.style.setProperty('--cursor-x', `${mouseX}px`);
-        document.documentElement.style.setProperty('--cursor-y', `${mouseY}px`);
-
-        // Reveal the spotlight
-        spotlight.style.opacity = '1';
-    });
-
-    // Handle "Leave Window"
-    document.addEventListener('mouseleave', () => {
-        spotlight.style.opacity = '0';
-    });
-}
-initSpotlight();
-
 
 // --- 1. Navbar Scroll Logic (Hide/Show) ---
 let lastScrollY = window.scrollY;
