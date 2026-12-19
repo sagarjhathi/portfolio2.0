@@ -31,13 +31,6 @@
     color: var(--accent);
 }
 
-.pp-eyebrow {
-    font-family: var(--font-mono);
-    color: var(--accent);
-    font-size: 0.9rem;
-    margin-bottom: 12px;
-}
-
 .pp-title {
     color: var(--lightest-slate);
     font-size: clamp(2rem, 5vw, 3.1rem);

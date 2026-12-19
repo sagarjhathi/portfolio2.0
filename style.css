@@ -764,21 +764,6 @@ p {
 
 /* The Spotlight Overlay */
 /* We will use a pseudo-element on the body or a fixed div to create the flashlight effect across the whole page */
-.spotlight-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9999;
-    background: radial-gradient(600px circle at var(--cursor-x) var(--cursor-y),
-            rgba(var(--spotlight-rgb), 0.15),
-            transparent 80%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
 /* Card Glow Effect - Makes borders/bg light up when spotlight is near */
 .project-card {
     position: relative;
@@ -906,13 +891,6 @@ p {
     z-index: 20;
     text-align: left;
     /* Strict left alignment */
-}
-
-.featured-label {
-    font-family: var(--font-mono);
-    color: var(--green);
-    font-size: 13px;
-    margin-bottom: 10px;
 }
 
 .featured-title {
@@ -2207,46 +2185,6 @@ p {
     overflow: hidden;
 }
 
-.contact-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-    padding: 6px 14px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--green);
-    border: 1px solid rgba(var(--green-rgb), 0.35);
-    border-radius: 999px;
-    background: rgba(var(--green-rgb), 0.08);
-}
-
-.contact-badge i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #27c93f;
-    box-shadow: 0 0 0 0 rgba(39, 201, 63, 0.6);
-    animation: contact-pulse 2s ease-out infinite;
-}
-
-@keyframes contact-pulse {
-    70% {
-        box-shadow: 0 0 0 9px rgba(39, 201, 63, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(39, 201, 63, 0);
-    }
-}
-
-.contact-eyebrow {
-    margin: 0 0 8px;
-    font-family: var(--font-mono);
-    font-size: 15px;
-    color: var(--green);
-}
-
 .contact-title {
     margin: 0 0 22px;
     font-size: clamp(38px, 4.6vw, 56px);
@@ -2407,12 +2345,6 @@ p {
 
 .footer-rich .copyright {
     margin: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .contact-badge i {
-        animation: none;
-    }
 }
 
 @media (max-width: 900px) {
@@ -2840,16 +2772,6 @@ body.no-scroll .header {
     display: none;
 }
 
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse 55% 45% at 78% 22%, rgba(var(--green-rgb), 0.07), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 8% 92%, rgba(90, 169, 255, 0.07), transparent 70%);
-}
-
 @media (min-width: 1200px) {
     .navbar {
         max-width: 1150px;
@@ -2888,9 +2810,6 @@ body.no-scroll .header {
         transition: none;
     }
 
-    .spotlight-overlay {
-        display: none;
-    }
 }
 
 .contact-copy {
