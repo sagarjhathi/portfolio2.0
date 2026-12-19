@@ -37,10 +37,16 @@ function FilterGroup<T extends string>({ label, options, value, onChange }: { la
   )
 }
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, n }: { p: Project; n: number }) {
   return (
-    <Card className="group flex h-full flex-col overflow-hidden transition-colors hover:border-primary focus-within:border-primary">
-      <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition} aria-label={`${p.name}, ${p.stack}: project details`} tabIndex={-1} className="block overflow-hidden border-b bg-muted">
+    <Card className="group flex h-full flex-col overflow-hidden border-input transition-colors hover:border-primary focus-within:border-primary">
+      <div className="flex items-center justify-between border-b bg-muted px-5 py-2.5 font-mono text-xs text-muted-foreground">
+        <span>
+          <span className="font-semibold text-foreground">project {String(n).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
+        </span>
+        <span>{p.slug}</span>
+      </div>
+      <Link to={`/projects/${p.slug}`} viewTransition onClick={markViewTransition} aria-label={`${p.name}, ${p.stack}: project details`} tabIndex={-1} className="block overflow-hidden border-b">
         <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} loading="lazy" decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-video w-full object-cover" />
       </Link>
       <div className="flex flex-1 flex-col gap-4 p-5">
@@ -106,11 +112,11 @@ export function Projects() {
       {shown.length === 0 ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">No project uses that combination. Try another filter.</p>
       ) : (
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {shown.map((p, i) => (
             <li key={p.slug}>
               <Reveal delay={(i % 2) * 0.08} className="h-full">
-                <ProjectCard p={p} />
+                <ProjectCard p={p} n={projects.indexOf(p) + 1} />
               </Reveal>
             </li>
           ))}
