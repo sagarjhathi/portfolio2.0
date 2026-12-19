@@ -6,8 +6,8 @@ import { PageTransition } from '@/components/fx/PageTransition'
 import { Reveal } from '@/components/fx/Reveal'
 import { CIBadge } from '@/components/ci/CIBadge'
 import { FlowDiagram } from '@/components/diagram/FlowDiagram'
-import { EntityDiagram } from '@/components/diagram/EntityDiagram'
-import { entities } from '@/data/entities'
+import { FileMapDiagram } from '@/components/diagram/FileMapDiagram'
+import { fileMaps } from '@/data/fileMaps'
 import { CodeBlock } from '@/components/code/CodeBlock'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -193,8 +193,8 @@ function ProjectBody({ p }: { p: Project }) {
         <section aria-labelledby="architecture" className="space-y-4">
           <H2 id="architecture" n="03">Architecture</H2>
           <p className="text-muted-foreground">{p.architectureIntro}</p>
-          {entities[p.slug] ? (
-            <EntityDiagram spec={entities[p.slug]} />
+          {fileMaps[p.slug] ? (
+            <FileMapDiagram spec={fileMaps[p.slug]} />
           ) : (
             p.flows.filter((f) => f.section === 'architecture').map((f) => <FlowDiagram key={f.id} spec={f} />)
           )}
