@@ -9,7 +9,8 @@
     <text x="72" y="228">Language</text>
     <text x="72" y="322">Validator</text>
   </g>
-  <text x="72" y="388" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="36" fill="#52525b">Java + Selenium</text>
+  <rect x="72" y="352" width="380" height="64" rx="4" fill="#0b0b0c"/>
+  <text x="94" y="397" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-0.5" fill="#fff">Java + Selenium</text>
   <rect x="72" y="432" width="137" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="140.5" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Java 21</text><rect x="223" y="432" width="151" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="298.5" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Selenium</text><rect x="388" y="432" width="122.5" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="449.25" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Lingua</text>
   <text x="72" y="564" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Excel-driven data</text><text x="72" y="608" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Lingua detection</text><text x="72" y="652" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Parallel TestNG</text>
   <g transform="translate(740 150)">

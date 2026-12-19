@@ -9,7 +9,8 @@
     <text x="72" y="228">Language</text>
     <text x="72" y="322">Validator</text>
   </g>
-  <text x="72" y="388" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="36" fill="#52525b">Playwright + TypeScript</text>
+  <rect x="72" y="352" width="559" height="64" rx="4" fill="#0b0b0c"/>
+  <text x="94" y="397" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-0.5" fill="#fff">Playwright + TypeScript</text>
   <rect x="72" y="432" width="180" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="162" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">TypeScript</text><rect x="266" y="432" width="180" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="356" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Playwright</text><rect x="460" y="432" width="79" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="499.5" y="466" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">eld</text>
   <text x="72" y="564" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Language detection</text><text x="72" y="608" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ JSON-driven data</text><text x="72" y="652" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Nightly 4-shard CI</text>
   <g transform="translate(740 150)">

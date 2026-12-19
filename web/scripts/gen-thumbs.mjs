@@ -133,7 +133,8 @@ function render(p) {
     <text x="72" y="228">${p.title[0]}</text>
     <text x="72" y="322">${p.title[1]}</text>
   </g>
-  <text x="72" y="388" font-family="${SANS}" font-size="36" fill="${MUTED}">${p.stack}</text>
+  <rect x="72" y="352" width="${Math.round(p.stack.length * 22.4 + 44)}" height="64" rx="4" fill="${INK}"/>
+  <text x="94" y="397" font-family="${SANS}" font-size="42" font-weight="700" letter-spacing="-0.5" fill="#fff">${p.stack}</text>
   ${chips}
   ${bullets}
   <g transform="translate(740 150)">
