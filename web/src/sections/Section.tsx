@@ -23,7 +23,7 @@ export function Section({
   const eyebrow = idx >= 0 ? `${String(idx + 1).padStart(2, '0')} / ${id}` : id
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={cn('scroll-mt-20 py-16 sm:py-24', className)}>
-      <div className={cn("mx-auto px-4 sm:px-6", wide ? "max-w-[88rem]" : "max-w-6xl")}>
+      <div className={cn("mx-auto px-4 sm:px-6", wide ? "max-w-[96rem]" : "max-w-6xl")}>
         <Reveal>
           <p className="eyebrow mb-3" aria-hidden="true">{eyebrow}</p>
           <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight sm:text-4xl">

@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 720" role="img" aria-label="Amazon filter automation with Java and Selenium">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" role="img" aria-label="Amazon filter automation with Java and Selenium">
   <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#0b0b0c" fill-opacity="0.13"/></pattern></defs>
-  <rect width="1680" height="720" fill="#fff"/>
-  <rect width="1680" height="720" fill="url(#dots)"/>
-  <rect x="24.5" y="24.5" width="1631" height="671" rx="6" fill="none" stroke="#d4d4d8"/>
-  <text x="72" y="96" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">amazon.in · filters</text><text x="1608" y="96" text-anchor="end" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">portfolio..project</text>
-  <line x1="72" y1="120" x2="1608" y2="120" stroke="#d4d4d8"/>
-  <g font-family="'Inter','Segoe UI',Arial,sans-serif" fill="#0b0b0c" font-weight="800" font-size="86" letter-spacing="-2">
+  <rect width="1440" height="720" fill="#fff"/>
+  <rect width="1440" height="720" fill="url(#dots)"/>
+  <rect x="24.5" y="24.5" width="1391" height="671" rx="6" fill="none" stroke="#d4d4d8"/>
+  <text x="72" y="90" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">amazon.in · filters</text><text x="1368" y="90" text-anchor="end" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#52525b">portfolio..project</text>
+  <line x1="72" y1="112" x2="1368" y2="112" stroke="#d4d4d8"/>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif" fill="#0b0b0c" font-weight="800" font-size="96" letter-spacing="-2.5">
     <text x="72" y="228">Amazon Filter</text>
-    <text x="72" y="322">Automation</text>
+    <text x="72" y="326">Automation</text>
   </g>
-  <rect x="594" y="258" width="326" height="68" rx="4" fill="#0b0b0c"/>
-  <text x="616" y="306" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="-0.5" fill="#fff">Java + Selenium</text>
-  <rect x="72" y="384" width="137" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="140.5" y="418" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Java 21</text><rect x="223" y="384" width="151" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="298.5" y="418" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Selenium</text><rect x="388" y="384" width="122.5" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="449.25" y="418" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">TestNG</text>
-  <text x="72" y="508" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Cross-browser runs</text><text x="72" y="552" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Page Object Model</text><text x="72" y="596" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Extent reports</text>
-  <g transform="translate(1138 150)">
+  <rect x="72" y="372" width="154" height="76" rx="5" fill="#0b0b0c"/><text x="149" y="424" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-0.5" fill="#fff">Java</text><text x="244" y="432" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="40" fill="#52525b">+</text><rect x="262" y="372" width="252" height="76" rx="5" fill="#0b0b0c"/><text x="388" y="424" text-anchor="middle" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-0.5" fill="#fff">Selenium</text>
+  <rect x="72" y="480" width="137" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="140.5" y="514" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">Java 21</text><rect x="223" y="480" width="122.5" height="52" rx="4" fill="#f4f4f5" stroke="#d4d4d8"/><text x="284.25" y="514" text-anchor="middle" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="24" fill="#0b0b0c">TestNG</text>
+  <text x="72" y="584" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Cross-browser runs</text><text x="72" y="624" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Page Object Model</text><text x="72" y="664" font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="25" fill="#52525b">▸ Extent reports</text>
+  <g transform="translate(842 136) scale(1.12)">
     <rect width="470" height="470" rx="6" fill="#fff" stroke="#d4d4d8"/>
     <path d="M0 6a6 6 0 0 1 6-6h458a6 6 0 0 1 6 6v46H0z" fill="#f4f4f5"/>
     <line x1="0" y1="52" x2="470" y2="52" stroke="#d4d4d8"/>

@@ -1,4 +1,4 @@
-// Regenerates public/assets/thumb-*.svg (1680x720, editorial monochrome). Run: node scripts/gen-thumbs.mjs
+// Regenerates public/assets/thumb-*.svg (1440x720, editorial monochrome). Run: node scripts/gen-thumbs.mjs
 // Each thumbnail shows the project's own flow in miniature. The nodes are a simplified copy of the `flows`
 // in src/data/projects.ts (facts only); keep them in step with that file.
 import { writeFileSync } from 'node:fs'
@@ -113,39 +113,44 @@ const projects = [
 ]
 
 function render(p) {
+  // stack tag: one solid block per tool, joined by "+", directly under the title
+  let tx = 72
+  const tag = p.stack.split(" + ").map((t, i) => {
+    const w = Math.round(t.length * 24.5 + 56)
+    const plus = i > 0 ? text(tx - 18, 432, "+", 40, MUTED, "middle") : ""
+    const g = plus + `<rect x="${tx}" y="372" width="${w}" height="76" rx="5" fill="${INK}"/><text x="${tx + w / 2}" y="424" text-anchor="middle" font-family="${SANS}" font-size="44" font-weight="700" letter-spacing="-0.5" fill="#fff">${esc(t)}</text>`
+    tx += w + 36
+    return g
+  }).join("")
   let cx = 72
-  const chips = p.chips.map((c) => {
+  const stackTools = p.stack.split(" + ")
+  const chips = p.chips.filter((c) => !stackTools.includes(c)).map((c) => {
     const w = Math.round((c.length * 14.4 + 36) * 2) / 2
-    const s = `<rect x="${cx}" y="384" width="${w}" height="52" rx="4" fill="#f4f4f5" stroke="${LINE}"/>` + text(cx + w / 2, 418, c, 24, INK, 'middle')
+    const g = `<rect x="${cx}" y="480" width="${w}" height="52" rx="4" fill="#f4f4f5" stroke="${LINE}"/>` + text(cx + w / 2, 514, c, 24, INK, "middle")
     cx += w + 14
-    return s
-  }).join('')
-  // the stack tag sits on the title's last line, right after the last word
-  const lastWord = p.title[1].length > 9 ? 490 : 376
-  const tagX = 72 + lastWord + 32
-  const tagW = Math.round(p.stack.length * 18.8 + 44)
-  const bullets = p.bullets.map((b, i) => text(72, 508 + i * 44, '▸ ' + b, 25, MUTED)).join('')
+    return g
+  }).join("")
+  const bullets = p.bullets.map((b, i) => text(72, 584 + i * 40, "▸ " + b, 25, MUTED)).join("")
   const pn = p.panel
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 720" role="img" aria-label="${esc(p.alt)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" role="img" aria-label="${esc(p.alt)}">
   <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="${INK}" fill-opacity="0.13"/></pattern></defs>
-  <rect width="1680" height="720" fill="#fff"/>
-  <rect width="1680" height="720" fill="url(#dots)"/>
-  <rect x="24.5" y="24.5" width="1631" height="671" rx="6" fill="none" stroke="${LINE}"/>
-  ${text(72, 96, p.top, 24, MUTED)}${text(1608, 96, 'portfolio..project', 24, MUTED, 'end')}
-  <line x1="72" y1="120" x2="1608" y2="120" stroke="${LINE}"/>
-  <g font-family="${SANS}" fill="${INK}" font-weight="800" font-size="86" letter-spacing="-2">
+  <rect width="1440" height="720" fill="#fff"/>
+  <rect width="1440" height="720" fill="url(#dots)"/>
+  <rect x="24.5" y="24.5" width="1391" height="671" rx="6" fill="none" stroke="${LINE}"/>
+  ${text(72, 90, p.top, 24, MUTED)}${text(1368, 90, "portfolio..project", 24, MUTED, "end")}
+  <line x1="72" y1="112" x2="1368" y2="112" stroke="${LINE}"/>
+  <g font-family="${SANS}" fill="${INK}" font-weight="800" font-size="96" letter-spacing="-2.5">
     <text x="72" y="228">${p.title[0]}</text>
-    <text x="72" y="322">${p.title[1]}</text>
+    <text x="72" y="326">${p.title[1]}</text>
   </g>
-  <rect x="${tagX}" y="258" width="${tagW}" height="68" rx="4" fill="${INK}"/>
-  <text x="${tagX + 22}" y="306" font-family="${SANS}" font-size="38" font-weight="700" letter-spacing="-0.5" fill="#fff">${p.stack}</text>
+  ${tag}
   ${chips}
   ${bullets}
-  <g transform="translate(1138 150)">
+  <g transform="translate(842 136) scale(1.12)">
     <rect width="470" height="470" rx="6" fill="#fff" stroke="${LINE}"/>
     <path d="M0 6a6 6 0 0 1 6-6h458a6 6 0 0 1 6 6v46H0z" fill="#f4f4f5"/>
     <line x1="0" y1="52" x2="470" y2="52" stroke="${LINE}"/>
-    ${text(24, 34, pn.title, 22, MUTED)}${text(446, 34, pn.right, 22, MUTED, 'end')}
+    ${text(24, 34, pn.title, 22, MUTED)}${text(446, 34, pn.right, 22, MUTED, "end")}
     ${pn.body}
     ${text(32, 446, pn.foot, 21, MUTED)}
   </g>
