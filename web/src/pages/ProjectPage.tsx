@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, PlayCircle } from 'lucide-react'
 import { PageTransition } from '@/components/fx/PageTransition'
 import { Reveal } from '@/components/fx/Reveal'
 import { CIBadge } from '@/components/ci/CIBadge'
+import { FlowDiagram } from '@/components/diagram/FlowDiagram'
 import { CodeBlock } from '@/components/code/CodeBlock'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -120,7 +121,7 @@ function ProjectBody({ p }: { p: Project }) {
             </ul>
           </div>
           <a href={p.ciReportUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the live report for ${p.name} (${p.stack}), opens in a new tab`} className="block overflow-hidden rounded-lg border">
-            <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} decoding="async" className="aspect-video w-full object-cover" />
+            <img src={asset(p.thumb)} alt={p.thumbAlt} width={1280} height={720} decoding="async" style={{ viewTransitionName: `project-${p.slug}` }} className="aspect-video w-full object-cover" />
           </a>
         </div>
         <dl className="mt-10 grid grid-cols-2 gap-4 rounded-lg border bg-card p-5 sm:grid-cols-4">
@@ -178,6 +179,9 @@ function ProjectBody({ p }: { p: Project }) {
         <section aria-labelledby="architecture" className="space-y-4">
           <H2 id="architecture" n="03">Architecture</H2>
           <p className="text-muted-foreground">{p.architectureIntro}</p>
+          {p.flows.filter((f) => f.section === 'architecture').map((f) => (
+            <FlowDiagram key={f.id} spec={f} />
+          ))}
           <ol className="space-y-2">
             {p.architecture.map((a, i) => (
               <li key={a.name} className="flex gap-4 rounded-lg border bg-card p-4" style={{ marginLeft: `${Math.min(i, 3) * 0.75}rem` }}>
@@ -194,26 +198,22 @@ function ProjectBody({ p }: { p: Project }) {
         <section aria-labelledby="pipeline" className="space-y-4">
           <H2 id="pipeline" n="04">CI pipeline</H2>
           <p className="text-muted-foreground">{p.pipelineIntro}</p>
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {p.pipeline.map((s, i) => (
-              <li key={s.title} className="rounded-lg border bg-card p-4">
-                <h3 className="font-semibold">
-                  <span className="mr-1 font-mono text-primary">{i + 1} ·</span>
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
-                {s.fan && (
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {s.fan.map((f) => (
-                      <li key={f}>
-                        <Badge variant="mono">{f}</Badge>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
+          {p.flows.filter((f) => f.section === 'pipeline').map((f) => (
+            <FlowDiagram key={f.id} spec={f} />
+          ))}
+          <details className="rounded-lg border bg-card p-4">
+            <summary className="cursor-pointer font-mono text-sm text-muted-foreground">Read the pipeline steps as text</summary>
+            <ol className="mt-4 space-y-3">
+              {p.pipeline.map((s, i) => (
+                <li key={s.title} className="text-sm text-muted-foreground">
+                  <strong className="text-foreground"><span className="mr-1 font-mono text-primary">{i + 1} ·</span>{s.title}</strong>
+                  {' — '}
+                  {s.body}
+                  {s.fan && <span className="font-mono"> ({s.fan.join(', ')})</span>}
+                </li>
+              ))}
+            </ol>
+          </details>
           {p.pipelineNote && <p className="text-sm text-muted-foreground">{p.pipelineNote}</p>}
         </section>
 
