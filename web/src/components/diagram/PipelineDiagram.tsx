@@ -29,7 +29,7 @@ export function PipelineDiagram() {
         <span>trigger..report</span>
       </figcaption>
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="CI pipeline diagram">
-        <svg viewBox="0 0 560 300" className="min-w-[520px]" role="img" aria-labelledby="pd-title pd-desc">
+        <svg viewBox="0 0 560 300" className="min-w-[480px]" role="img" aria-labelledby="pd-title pd-desc">
           <title id="pd-title">How a test run flows through CI</title>
           <desc id="pd-desc">
             A push, pull request, nightly schedule or manual run starts a suite that is split into parallel shards. One shard is

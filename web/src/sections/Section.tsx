@@ -22,7 +22,7 @@ export function Section({
   const idx = sectionIds.indexOf(id as (typeof sectionIds)[number])
   const eyebrow = idx >= 0 ? `${String(idx + 1).padStart(2, '0')} / ${id}` : id
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn('scroll-mt-20 py-16 sm:py-24', className)}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn('scroll-mt-20 py-14 sm:py-20', className)}>
       <div className={cn("mx-auto px-4 sm:px-6", wide ? "max-w-[96rem]" : "max-w-6xl")}>
         <Reveal>
           <p className="eyebrow mb-3" aria-hidden="true">{eyebrow}</p>

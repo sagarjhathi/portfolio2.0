@@ -11,8 +11,8 @@ import { PipelineDiagram } from '@/components/diagram/PipelineDiagram'
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative scroll-mt-20">
-      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-20">
+        <div className="min-w-0">
           <Reveal>
             <p className="font-mono text-primary">{profile.heroIntro}</p>
             <h1 id="hero-title" className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
@@ -70,7 +70,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.15}>
+        <Reveal delay={0.15} className="min-w-0">
           <PipelineDiagram />
         </Reveal>
       </div>
