@@ -49,7 +49,7 @@ export function FileMapDiagram({ spec }: { spec: FileMapSpec }) {
     spec.nodes.map((n) => [n.id, { x: PAD + colOf.get(n.group)! * (W + GAP_X), y: TOP + rows.get(n.id)! * (H + GAP_Y), col: colOf.get(n.group)! }]),
   )
   const tallest = Math.max(...count.values())
-  const width = PAD * 2 + spec.groups.length * W + (spec.groups.length - 1) * GAP_X
+  const width = PAD * 2 + 34 + spec.groups.length * W + (spec.groups.length - 1) * GAP_X
   const height = TOP + tallest * (H + GAP_Y) - GAP_Y + PAD
 
   const linked = (r: FileRelation) => active !== null && (r.from === active || r.to === active)
@@ -132,7 +132,7 @@ export function FileMapDiagram({ spec }: { spec: FileMapSpec }) {
                 <rect width={W} height={H} rx={4} fill="var(--color-card)" stroke={active === n.id ? 'var(--color-foreground)' : 'var(--color-border)'} strokeWidth={1.25} />
                 <rect width={W} height={24} rx={4} fill="var(--color-muted)" />
                 <path d={`M0,24 H${W}`} stroke="var(--color-border)" />
-                <text x={10} y={16} fontFamily={mono} fontSize={n.name.length > 22 ? 11 : 12.5} fontWeight={600} fill="var(--color-foreground)">
+                <text x={10} y={16} fontFamily={mono} fontSize={n.name.length > 27 ? 9.5 : n.name.length > 22 ? 11 : 12.5} fontWeight={600} fill="var(--color-foreground)">
                   {n.name}
                 </text>
                 <text x={10} y={39} fontFamily={mono} fontSize={10.5} fill="var(--color-muted-foreground)">
