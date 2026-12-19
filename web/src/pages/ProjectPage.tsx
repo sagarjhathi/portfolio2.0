@@ -35,7 +35,15 @@ function ReportDialog({ p }: { p: Project }) {
           <ExternalLink className="size-4" aria-hidden="true" /> Preview report
         </Button>
       </DialogTrigger>
-      <DialogContent className="h-[85vh] max-w-5xl grid-rows-[auto_1fr_auto]">
+      <DialogContent
+        className="h-[85vh] max-w-5xl grid-rows-[auto_1fr_auto]"
+        // Focus the dialog itself, not the report iframe: keys pressed inside a cross-origin iframe never reach
+        // the page, so Esc would not close it.
+        onOpenAutoFocus={(e) => {
+          e.preventDefault()
+          ;(e.currentTarget as HTMLElement).focus()
+        }}
+      >
         <div className="pr-8">
           <DialogTitle className="text-lg font-semibold">
             {p.name} ({p.stack}): live report
@@ -76,7 +84,7 @@ function ProjectBody({ p }: { p: Project }) {
   return (
     <article>
       <header className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6">
-        <Link to={{ pathname: '/', hash: 'projects' }} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+        <Link to={{ pathname: '/', hash: 'projects' }} className="inline-flex min-h-8 items-center gap-2 text-sm text-muted-foreground hover:text-primary">
           <ArrowLeft className="size-4" aria-hidden="true" /> Back to projects
         </Link>
         <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">
@@ -219,7 +227,7 @@ function ProjectBody({ p }: { p: Project }) {
             <FlowDiagram key={f.id} spec={f} />
           ))}
           <details className="rounded-lg border bg-card p-4">
-            <summary className="cursor-pointer font-mono text-sm text-muted-foreground">Read the pipeline steps as text</summary>
+            <summary className="min-h-8 cursor-pointer py-1 font-mono text-sm text-muted-foreground">Read the pipeline steps as text</summary>
             <ol className="mt-4 space-y-3">
               {p.pipeline.map((s, i) => (
                 <li key={s.title} className="text-sm text-muted-foreground">

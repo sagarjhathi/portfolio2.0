@@ -5,7 +5,7 @@ export function CIBadge({ repo, workflow = 'ci.yml' }: { repo: string; workflow?
       href={page}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center align-middle"
+      className="inline-flex min-h-7 items-center align-middle"
       aria-label={`GitHub Actions status for ${repo} (${workflow}), opens GitHub`}
     >
       <img

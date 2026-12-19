@@ -40,7 +40,7 @@ const families: Record<Family, { name: string; intro: string }> = {
   youtube: { name: "YouTube Language Validator", intro: "Language checks on YouTube across 50+ locales, built in both stacks." },
 }
 
-const link = "relative z-10 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+const link = "relative z-10 inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 
 function ProjectCard({ p }: { p: Project }) {
   const facts = p.metrics.facts.slice(0, 3)

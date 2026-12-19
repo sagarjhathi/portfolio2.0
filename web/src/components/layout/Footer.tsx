@@ -14,7 +14,7 @@ export function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
             {sections.map((s) => (
               <li key={s.id}>
-                <Link className="text-muted-foreground hover:text-primary" to={{ pathname: '/', hash: s.id }}>
+                <Link className="inline-block py-1.5 text-muted-foreground hover:text-primary" to={{ pathname: '/', hash: s.id }}>
                   {s.label}
                 </Link>
               </li>
@@ -22,10 +22,10 @@ export function Footer() {
           </ul>
         </nav>
         <div className="flex items-center gap-3 text-muted-foreground">
-          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-primary">
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="-m-1.5 p-1.5 hover:text-primary">
             <GithubIcon className="size-5" />
           </a>
-          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-primary">
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="-m-1.5 p-1.5 hover:text-primary">
             <LinkedinIcon />
           </a>
         </div>

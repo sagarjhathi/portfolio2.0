@@ -50,7 +50,7 @@ function JobEntry({ job }: { job: Job }) {
         aria-expanded={open}
         aria-controls={moreId}
         onClick={() => setOpen((o) => !o)}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-sm font-mono text-sm text-primary underline-offset-4 hover:underline"
+        className="mt-3 inline-flex min-h-8 items-center gap-1.5 rounded-sm font-mono text-sm text-primary underline-offset-4 hover:underline"
       >
         {open ? 'Show less' : `Show ${folded.length} more`}
         <ChevronDown className={cn('size-4 transition-transform motion-reduce:transition-none', open && 'rotate-180')} aria-hidden="true" />

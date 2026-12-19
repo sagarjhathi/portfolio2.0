@@ -40,6 +40,7 @@ export function ScrollManager() {
     const saved = navType === 'POP' ? positions.get(key) : undefined
     let tries = 0
     let raf = 0
+    let afterMenu = false
 
     const go = () => {
       if (saved !== undefined) {
@@ -49,9 +50,16 @@ export function ScrollManager() {
         return
       }
       if (hash) {
+        // the mobile menu locks page scroll while it closes: a scroll started now is cancelled when the lock lifts
+        if (document.body.hasAttribute('data-scroll-locked') && tries++ < 60) {
+          afterMenu = true
+          raf = requestAnimationFrame(go)
+          return
+        }
         const el = document.getElementById(decodeURIComponent(hash.slice(1)))
         if (el) {
-          el.scrollIntoView({ behavior, block: 'start' })
+          // after the mobile menu closes a smooth scroll can be cancelled by the unlock: jump instead
+          el.scrollIntoView({ behavior: afterMenu ? 'instant' : behavior, block: 'start' })
           return
         }
         if (tries++ < 40) raf = requestAnimationFrame(go)

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Command as CommandIcon, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,8 @@ import { cn } from '@/lib/utils'
 const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgent)
 
 export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
+  // set when a menu link was used: focus is then left where the page scrolled to, not sent back to the menu button
+  const leftByLink = useRef(false)
   const { pathname } = useLocation()
   const onHome = pathname === '/'
   const spy = useActiveSection(sectionIds, onHome)
@@ -64,13 +67,20 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
                 <Menu className="size-5" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent>
+            <SheetContent
+              onCloseAutoFocus={(e) => {
+                if (leftByLink.current) {
+                  e.preventDefault()
+                  leftByLink.current = false
+                }
+              }}
+            >
               <SheetTitle className="font-mono text-primary">&lt;Sagar Hathi/&gt;</SheetTitle>
               <SheetDescription className="sr-only">Site navigation</SheetDescription>
               <nav aria-label="Mobile" className="flex flex-col gap-1">
                 {sections.map((s) => (
                   <SheetClose asChild key={s.id}>
-                    <Link to={{ pathname: '/', hash: s.id }} className={cn(linkClass(s.id), 'py-3 text-base')}>
+                    <Link to={{ pathname: '/', hash: s.id }} onClick={() => (leftByLink.current = true)} className={cn(linkClass(s.id), 'py-3 text-base')}>
                       {s.label}
                     </Link>
                   </SheetClose>
