@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { GithubIcon } from '@/components/icons'
+import { GithubIcon, SiteMark } from '@/components/icons'
 import { markViewTransition } from '@/lib/viewTransition'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink } from 'lucide-react'
@@ -114,7 +114,7 @@ export function Projects() {
               <Reveal>
                 <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b pb-5">
                   <div>
-                    <p className="eyebrow">{g.family === "amazon" ? "amazon.in" : "youtube.com"}</p>
+                    <p className="eyebrow flex items-center gap-2"><SiteMark site={g.family} className="h-5 w-auto" />{g.family === "amazon" ? "amazon.in" : "youtube.com"}</p>
                     <h3 id={`group-${g.family}`} className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">{families[g.family].name}</h3>
                   </div>
                   <p className="max-w-xl text-sm text-muted-foreground sm:text-right">{families[g.family].intro}</p>

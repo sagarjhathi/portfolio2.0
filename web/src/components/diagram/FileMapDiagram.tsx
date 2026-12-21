@@ -80,7 +80,7 @@ export function FileMapDiagram({ spec }: { spec: FileMapSpec }) {
         <span>{spec.caption}</span>
         <span>{active ? `${nameOf(active)} · ${neighbours.size - 1} connected` : spec.range}</span>
       </div>
-      <div className="overflow-x-auto" role="region" aria-label={`${spec.title} (scrollable)`} tabIndex={0}>
+      <div className="overflow-x-auto overscroll-x-contain" role="region" aria-label={`${spec.title} (scrollable)`} tabIndex={0}>
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={spec.desc} className="block h-auto w-full" style={{ minWidth: 1000 }}>
           <defs>
             <marker id={`${uid}-use`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">

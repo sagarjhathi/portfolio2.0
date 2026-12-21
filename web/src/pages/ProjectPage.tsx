@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { GithubIcon, ToolIcon } from '@/components/icons'
+import { GithubIcon, SiteMark, ToolIcon } from '@/components/icons'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink, PlayCircle } from 'lucide-react'
 import { PageTransition } from '@/components/fx/PageTransition'
@@ -20,7 +20,7 @@ import { asset } from '@/lib/assets'
 
 function H2({ id, n, children }: { id: string; n: string; children: string }) {
   return (
-    <h2 id={id} className="scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl">
+    <h2 id={id} className="text-2xl font-bold tracking-tight sm:text-3xl">
       <span className="mr-2 font-mono text-primary">{n}.</span>
       {children}
     </h2>
@@ -36,7 +36,7 @@ function ReportDialog({ p }: { p: Project }) {
         </Button>
       </DialogTrigger>
       <DialogContent
-        className="h-[85vh] max-w-5xl grid-rows-[auto_1fr_auto]"
+        className="h-[90dvh] max-h-[56rem] max-w-6xl grid-rows-[auto_minmax(0,1fr)_auto]"
         // Focus the dialog itself, not the report iframe: keys pressed inside a cross-origin iframe never reach
         // the page, so Esc would not close it.
         onOpenAutoFocus={(e) => {
@@ -90,6 +90,7 @@ function ProjectBody({ p }: { p: Project }) {
         <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">
           <div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              <SiteMark site={p.family} className="mb-4 block h-8 w-auto" />
               {p.name}
               <span className="mt-3 flex items-center gap-4 text-primary">
                 <span className="flex gap-2" aria-hidden="true">

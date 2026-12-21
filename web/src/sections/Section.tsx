@@ -19,7 +19,7 @@ export function Section({
   wide?: boolean
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn('scroll-mt-20 py-14 sm:py-20', className)}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn('py-14 sm:py-20', className)}>
       <div className={cn("mx-auto px-4 sm:px-6", wide ? "max-w-[96rem]" : "max-w-6xl")}>
         <Reveal>
           <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight sm:text-4xl">

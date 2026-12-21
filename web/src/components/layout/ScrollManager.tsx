@@ -6,7 +6,7 @@ const positions = new Map<string, number>()
 
 /**
  * - saves scroll per history entry and restores it on Back/Forward
- * - scrolls to #hash targets (honours scroll-margin under the sticky header)
+ * - scrolls to #hash targets (honours the root scroll-padding under the sticky header)
  * - on a real route change: scrolls to top and moves focus to the page <h1> (falls back to <main>)
  */
 export function ScrollManager() {

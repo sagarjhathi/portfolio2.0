@@ -68,7 +68,7 @@ export function FlowDiagram({ spec }: { spec: FlowSpec }) {
         <span>{spec.caption}</span>
         <span>{spec.range}</span>
       </figcaption>
-      <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label={`${spec.title} (scrollable)`}>
+      <div className="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label={`${spec.title} (scrollable)`}>
         <svg viewBox={`0 0 ${width} ${height}`} style={{ minWidth: Math.round(width * 0.85) }} className="mx-auto block w-full" role="img" aria-labelledby={`${titleId} ${descId}`}>
           <title id={titleId}>{spec.title}</title>
           <desc id={descId}>{spec.desc}</desc>

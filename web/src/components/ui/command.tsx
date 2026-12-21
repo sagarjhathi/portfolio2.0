@@ -20,7 +20,7 @@ export function CommandInput({ className, ...props }: React.ComponentProps<typeo
 }
 
 export function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
-  return <CommandPrimitive.List className={cn('max-h-80 overflow-y-auto p-2', className)} {...props} />
+  return <CommandPrimitive.List className={cn('max-h-80 overflow-y-auto overscroll-contain p-2', className)} {...props} />
 }
 export function CommandEmpty(props: React.ComponentProps<typeof CommandPrimitive.Empty>) {
   return <CommandPrimitive.Empty className="py-6 text-center text-sm text-muted-foreground" {...props} />

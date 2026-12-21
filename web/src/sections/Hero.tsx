@@ -10,7 +10,7 @@ import { PipelineDiagram } from '@/components/diagram/PipelineDiagram'
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative scroll-mt-20">
+    <section aria-labelledby="hero-title" className="relative">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-20">
         <div className="min-w-0">
           <Reveal intro>
