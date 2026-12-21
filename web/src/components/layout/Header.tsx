@@ -17,6 +17,7 @@ const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgen
 export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
   // set when a menu link was used: focus is then left where the page scrolled to, not sent back to the menu button
   const leftByLink = useRef(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
   const onHome = pathname === '/'
   const spy = useActiveSection(sectionIds, onHome)
@@ -29,7 +30,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
     )
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" className="font-mono text-base font-semibold text-primary" aria-label={`${profile.name}, home`}>
           &lt;Sagar Hathi/&gt;
@@ -63,16 +64,16 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation menu">
+              <Button ref={menuButton} variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation menu">
                 <Menu className="size-5" aria-hidden="true" />
               </Button>
             </SheetTrigger>
             <SheetContent
               onCloseAutoFocus={(e) => {
-                if (leftByLink.current) {
-                  e.preventDefault()
-                  leftByLink.current = false
-                }
+                // Return focus ourselves without scrolling: the default focus() on the sticky menu button scrolled the page back up.
+                e.preventDefault()
+                if (leftByLink.current) leftByLink.current = false
+                else menuButton.current?.focus({ preventScroll: true })
               }}
             >
               <SheetTitle className="font-mono text-primary">&lt;Sagar Hathi/&gt;</SheetTitle>

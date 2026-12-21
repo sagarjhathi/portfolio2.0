@@ -20,7 +20,7 @@ import { asset } from '@/lib/assets'
 
 function H2({ id, n, children }: { id: string; n: string; children: string }) {
   return (
-    <h2 id={id} className="scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl">
+    <h2 id={id} className="text-2xl font-bold tracking-tight sm:text-3xl">
       <span className="mr-2 font-mono text-primary">{n}.</span>
       {children}
     </h2>
@@ -36,7 +36,7 @@ function ReportDialog({ p }: { p: Project }) {
         </Button>
       </DialogTrigger>
       <DialogContent
-        className="h-[85vh] max-w-5xl grid-rows-[auto_1fr_auto]"
+        className="h-[90dvh] max-h-[56rem] max-w-6xl grid-rows-[auto_minmax(0,1fr)_auto]"
         // Focus the dialog itself, not the report iframe: keys pressed inside a cross-origin iframe never reach
         // the page, so Esc would not close it.
         onOpenAutoFocus={(e) => {
