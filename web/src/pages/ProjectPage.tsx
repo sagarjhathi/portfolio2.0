@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, PlayCircle } from 'lucide-react'
 import { PageTransition } from '@/components/fx/PageTransition'
 import { Reveal } from '@/components/fx/Reveal'
 import { CIBadge } from '@/components/ci/CIBadge'
+import { ReportViewer } from '@/components/ci/ReportViewer'
 import { FlowDiagram } from '@/components/diagram/FlowDiagram'
 import { FileMapDiagram } from '@/components/diagram/FileMapDiagram'
 import { fileMaps } from '@/data/fileMaps'
@@ -12,7 +13,7 @@ import { CodeBlock } from '@/components/code/CodeBlock'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { MetricsStrip, type MetricItem } from '@/sections/MetricsStrip'
 import { comparisons, counterpart, getProject, neighbours, type Project } from '@/data/projects'
@@ -44,22 +45,7 @@ function ReportDialog({ p }: { p: Project }) {
           ;(e.currentTarget as HTMLElement).focus()
         }}
       >
-        <div className="pr-8">
-          <DialogTitle className="text-lg font-semibold">
-            {p.name} ({p.stack}): live report
-          </DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground">
-            Loaded from GitHub Pages. If the preview stays blank, open the report in a new tab.
-          </DialogDescription>
-        </div>
-        <iframe src={p.ciReportUrl} title={`${p.name} (${p.stack}) CI report`} loading="lazy" className="size-full rounded-md border bg-white" referrerPolicy="no-referrer" />
-        <div className="flex justify-end">
-          <Button asChild>
-            <a href={p.ciReportUrl} target="_blank" rel="noopener noreferrer">
-              Open in new tab <ExternalLink className="size-4" aria-hidden="true" />
-            </a>
-          </Button>
-        </div>
+        <ReportViewer title={`${p.name} (${p.stack})`} url={p.ciReportUrl} />
       </DialogContent>
     </Dialog>
   )
