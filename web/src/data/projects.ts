@@ -181,13 +181,6 @@ export const projects: Project[] = [
     ],
     snippets: [
       {
-        id: "safe-actions",
-        label: "SafeActions.java",
-        lang: 'java',
-        caption: "Excerpt from the repository: eclipse-workspace/Intro/src/main/java/amazonfilterapplicatione2e/safeActions/SafeActions.java",
-        code: "public class SafeActions extends BasePage{\n\n    private  final Logger log = LoggerUtility.getLogger(SafeActions.class);\n\n\n    private WebDriverWait safeWait;\n\n    private WebDriverWait getSafeWait() {\n        if (safeWait == null) {\n            safeWait = new WebDriverWait(driver, Duration.ofSeconds(ConfigManager.getInt(\"safeActionsWaitTime\", 10)));\n        }\n        return safeWait;\n    }\n\n    // How many tries an action gets in total (1 = no retry). Set per action in UtilData.properties\n    // as retries.SafeActions.<action>; the second number is the value used when the key is missing.\n    private int attemptsFor(String action, int defaultAttempts) {\n        return Math.max(1, ConfigManager.getInt(\"retries.SafeActions.\" + action, defaultAttempts));\n    }\n\n    // ---- Required actions: retry, and THROW ElementNotFoundException when the element still cannot be used. ----\n    // Use these when the test cannot go on without the element, so the failure names the locator instead of a NullPointerException later.\n\n    public WebElement requireElement(By locator) {\n        WebElement element = safeFindElement(locator);\n        if (element == null) {\n            throw new ElementNotFoundException(\"Required element not found (not visible or not clickable) after \"\n                    + attemptsFor(\"findElement\", 2) + \" attempts: \" + locator);\n        }\n        return element;\n    }\n\n    public List<WebElement> requireElements(By locator) {\n        List<WebElement> elements = safeFindElements(locator);\n        if (elements == null) {\n            throw new ElementNotFoundException(\"Required elements not found after \" + attemptsFor(\"findElements\", 2) + \" attempts: \" + locator);\n        }\n        return elements;\n    }\n\n    public void requireClick(By locator) {\n        if (!clickWithRetries(locator, attemptsFor(\"click\", 2), true)) {\n            throw new ElementNotFoundException(\"Required element could not be clicked after \" + attemptsFor(\"click\", 2) + \" attempts: \" + locator);\n        }\n    }\n\n    // ---- Optional actions: ONE short try, no page refresh, and false / null when the element is not there. ----\n    // Use these for things that exist only on some pages (a \"See more\" button, a seller section). A missing element costs",
-      },
-      {
         id: 'run',
         label: 'Run',
         lang: 'bash',
