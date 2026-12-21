@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { GithubIcon, ToolIcon } from '@/components/icons'
+import { GithubIcon, SiteMark, ToolIcon } from '@/components/icons'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink, PlayCircle } from 'lucide-react'
 import { PageTransition } from '@/components/fx/PageTransition'
@@ -90,6 +90,7 @@ function ProjectBody({ p }: { p: Project }) {
         <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">
           <div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              <SiteMark site={p.family} className="mb-4 block h-8 w-auto" />
               {p.name}
               <span className="mt-3 flex items-center gap-4 text-primary">
                 <span className="flex gap-2" aria-hidden="true">

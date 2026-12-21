@@ -30,3 +30,30 @@ export function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+/**
+ * Marks of the two sites the projects test. They belong to Amazon and YouTube and appear only to name the site
+ * under test, not to suggest endorsement. YouTube path: Simple Icons (CC0). The Amazon mark is a simplified
+ * "a" and smile-arrow drawn here on the same 24px grid.
+ */
+export function SiteMark({ site, className }: { site: 'amazon' | 'youtube'; className?: string }) {
+  if (site === 'youtube') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+        <path
+          fill="#FF0000"
+          d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+        />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <text x="12" y="14" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="17" fill="currentColor">
+        a
+      </text>
+      <path d="M3.5 16.4c5.6 3.4 12.2 3.4 17.2.3" fill="none" stroke="#FF9900" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M17.7 15.9l3.1 1-.5 3.1" fill="none" stroke="#FF9900" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
