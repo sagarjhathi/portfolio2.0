@@ -63,7 +63,6 @@ export interface Project {
   /** main CI workflow file name in the project repo (for the status badge) */
   ciWorkflow: string
   ciReportUrl: string
-  demoVideoId?: string
   thumb: string
   thumbAlt: string
   overview: string[]
@@ -111,7 +110,6 @@ export const projects: Project[] = [
     repoSlug: 'sagarjhathi/amazon-filter-e2e-automation-selenium-java',
     ciWorkflow: 'main-suite.yml',
     ciReportUrl: 'https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/',
-    demoVideoId: 'KpBcAjqDjUI',
     thumb: 'assets/thumb-amazon-java.svg',
     thumbAlt: 'Amazon filter automation with Java and Selenium',
     overview: [
@@ -357,7 +355,6 @@ npx playwright show-report     # open the last report`,
     repoSlug: 'sagarjhathi/youtube-multilang-ui-automation-selenium-java',
     ciWorkflow: 'master.yml',
     ciReportUrl: 'https://sagarjhathi.github.io/youtube-multilang-ui-automation-selenium-java/',
-    demoVideoId: 'MGFTmvkpb5U',
     thumb: 'assets/thumb-youtube-java.svg',
     thumbAlt: 'YouTube language validator with Java and Selenium',
     overview: [

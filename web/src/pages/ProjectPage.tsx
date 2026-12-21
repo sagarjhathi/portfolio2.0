@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { GithubIcon, SiteMark, ToolIcon } from '@/components/icons'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ExternalLink, PlayCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { PageTransition } from '@/components/fx/PageTransition'
 import { Reveal } from '@/components/fx/Reveal'
 import { CIBadge } from '@/components/ci/CIBadge'
@@ -102,13 +102,6 @@ function ProjectBody({ p }: { p: Project }) {
                 </a>
               </Button>
               <ReportDialog p={p} />
-              {p.demoVideoId && (
-                <Button variant="ghost" asChild>
-                  <a href={`https://www.youtube.com/watch?v=${p.demoVideoId}`} target="_blank" rel="noopener noreferrer">
-                    <PlayCircle className="size-4" aria-hidden="true" /> Demo video
-                  </a>
-                </Button>
-              )}
               {other && (
                 <Button variant="ghost" asChild>
                   <Link to={`/projects/${other.slug}`}>See the {other.stack} version</Link>
@@ -297,7 +290,7 @@ function ProjectBody({ p }: { p: Project }) {
         </section>
 
         <section aria-labelledby="run" className="space-y-6">
-          <H2 id="run" n="07">Run it &amp; watch it</H2>
+          <H2 id="run" n="07">Run it</H2>
           <ul className="grid gap-4 md:grid-cols-3">
             <li>
               <a className="block h-full rounded-lg border bg-card p-4 hover:border-primary" href={p.ciReportUrl} target="_blank" rel="noopener noreferrer">
@@ -313,15 +306,6 @@ function ProjectBody({ p }: { p: Project }) {
                 <em className="mt-2 block text-sm not-italic text-primary">View repository →<span className="sr-only"> (new tab)</span></em>
               </a>
             </li>
-            {p.demoVideoId && (
-              <li>
-                <a className="block h-full rounded-lg border bg-card p-4 hover:border-primary" href={`https://www.youtube.com/watch?v=${p.demoVideoId}`} target="_blank" rel="noopener noreferrer">
-                  <b>Demo video</b>
-                  <span className="mt-1 block text-sm text-muted-foreground">A recorded run of the suite.</span>
-                  <em className="mt-2 block text-sm not-italic text-primary">Watch on YouTube →<span className="sr-only"> (new tab)</span></em>
-                </a>
-              </li>
-            )}
           </ul>
 
           <Tabs defaultValue={p.snippets[0].id}>
@@ -342,18 +326,6 @@ function ProjectBody({ p }: { p: Project }) {
             {p.limits}
           </p>
 
-          {p.demoVideoId && (
-            <div className="aspect-video overflow-hidden rounded-lg border">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${p.demoVideoId}`}
-                title={`${p.name} demo video`}
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="size-full"
-              />
-            </div>
-          )}
         </section>
 
         <nav aria-label="Project navigation" className="grid gap-4 border-t pt-8 sm:grid-cols-2">
