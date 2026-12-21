@@ -52,8 +52,8 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
         <div className="flex items-center gap-1">
           <Button variant="secondary" size="sm" onClick={onOpenPalette} className="hidden gap-2 sm:inline-flex" aria-label="Open command palette">
             <CommandIcon className="size-4" aria-hidden="true" />
-            <span className="text-muted-foreground">Search</span>
-            <Kbd>{isMac ? '⌘' : 'Ctrl'} K</Kbd>
+            <span className="hidden text-muted-foreground lg:inline">Search</span>
+            <Kbd className="hidden lg:inline-flex">{isMac ? '⌘' : 'Ctrl'} K</Kbd>
           </Button>
           <ThemeToggle />
           <Button variant="outline" size="sm" asChild className="hidden md:inline-flex">
