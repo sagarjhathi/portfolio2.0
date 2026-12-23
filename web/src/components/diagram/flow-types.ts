@@ -29,7 +29,7 @@ export interface FlowGroup {
 export interface FlowSpec {
   id: string
   /** which project section shows it */
-  section: 'architecture' | 'pipeline'
+  section: 'architecture'
   /** short accessible name, also the region label */
   title: string
   /** full text alternative */
