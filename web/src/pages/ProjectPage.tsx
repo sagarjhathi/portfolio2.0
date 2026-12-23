@@ -9,6 +9,8 @@ import { ReportViewer } from '@/components/ci/ReportViewer'
 import { FlowDiagram } from '@/components/diagram/FlowDiagram'
 import { FileMapDiagram } from '@/components/diagram/FileMapDiagram'
 import { fileMaps } from '@/data/fileMaps'
+import { CIRunDiagram } from '@/components/diagram/CIRunDiagram'
+import { ciRuns } from '@/data/ciRuns'
 import { CodeBlock } from '@/components/code/CodeBlock'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -203,9 +205,7 @@ function ProjectBody({ p }: { p: Project }) {
         <section aria-labelledby="pipeline" className="space-y-4">
           <H2 id="pipeline" n="04">CI pipeline</H2>
           <p className="text-muted-foreground">{p.pipelineIntro}</p>
-          {p.flows.filter((f) => f.section === 'pipeline').map((f) => (
-            <FlowDiagram key={f.id} spec={f} />
-          ))}
+          {ciRuns[p.slug] && <CIRunDiagram spec={ciRuns[p.slug]} />}
           <details className="rounded-lg border bg-card p-4">
             <summary className="min-h-8 cursor-pointer py-1 font-mono text-sm text-muted-foreground">Read the pipeline steps as text</summary>
             <ol className="mt-4 space-y-3">
