@@ -75,7 +75,7 @@ export interface Project {
   pipelineIntro: string
   pipelineNote?: string
   pipeline: { title: string; body: string; fan?: string[] }[]
-  /** flowcharts shown in the Architecture and CI pipeline sections (same facts as the text above) */
+  /** flowcharts shown in the Architecture section (same facts as the text above) */
   flows: FlowSpec[]
   tiers: Tier[]
   snippets: CodeSnippet[]
@@ -147,14 +147,13 @@ export const projects: Project[] = [
     ],
     pipelineIntro: 'One GitHub Actions workflow takes a trigger all the way to a published report and a chat message.',
     pipeline: [
-      { title: 'Trigger', body: 'Push, pull request, nightly CRON or a manual run.' },
-      { title: 'Choose depth', body: 'Filter and product counts come from configuration, so pushes and the nightly run can use different sizes.' },
-      { title: 'Parallel shards', body: 'One runner per TestNG group, each uploading logs, screenshots and reports.', fan: ['BatteryProcessorStorage', 'BrandsScreenSizeTypeCamEtc', 'DeliveryPriceOs'] },
-      { title: 'Publish', body: 'Merges Allure results, builds a hub page with the Extent reports and deploys to GitHub Pages.' },
-      { title: 'Notify', body: 'Discord messages for run start and finish, with report links.' },
+      { title: 'Trigger', body: 'A push or pull request to master, every night at 12:07 AM IST, or a manual run. A newer push cancels the older run of the same branch.' },
+      { title: 'Check', body: 'Compiles the code and runs the unit tests once, without a browser. If this fails, Discord is told and no browser tests run.' },
+      { title: 'Test', body: 'Three shards run at once, one per TestNG group, and one failing does not cancel the others. Each announces its start on Discord and uploads its Extent report, logs and Allure results. The nightly run can cover more filter options and products.', fan: ['BatteryProcessorStorage', 'BrandsScreenSizeTypeCamEtc', 'DeliveryPriceOs'] },
+      { title: 'Publish', body: 'Runs even if a shard failed. Merges the Allure results with the trend history. On master it also deploys the reports to GitHub Pages; pull requests only build them, for download from the run page.' },
+      { title: 'Notify', body: 'Discord gets the test result, a link to the run and, when published, the report hub. A failed publish sends its own message.' },
     ],
     flows: [
-      {id:'ci',section:'pipeline',title:'How an Amazon (Java) test run flows through CI',desc:'A push, pull request, nightly CRON or manual run starts the workflow. The filter and product counts come from configuration. Three parallel shards run, one per TestNG group, each going through tests, flows and pages. A publish job merges Allure results and builds a hub page with the Extent reports, deploys it to GitHub Pages and announces the run on Discord. The publish job runs even when a shard fails.',caption:'ci-pipeline.diagram',range:'trigger..publish',nodes:[{id:'trig',label:'Trigger',col:0,row:1,sub:'push · PR · CRON · manual',w:190},{id:'depth',label:'Choose depth',col:1,row:1,sub:'set in configuration'},{id:'s1',label:'BatteryProcessorStorage',col:2,row:0,sub:'TestNG group',w:210},{id:'s2',label:'BrandsScreenSizeTypeCamEtc',col:2,row:1,sub:'TestNG group',w:210},{id:'s3',label:'DeliveryPriceOs',col:2,row:2,sub:'TestNG group',w:210},{id:'pub',label:'Publish',col:3,row:1,sub:'merge Allure, Extent hub',w:170},{id:'pages',label:'GitHub Pages',col:4,row:0.5},{id:'dc',label:'Discord',col:4,row:1.5,sub:'run start + finish'}],edges:[{from:'trig',to:'depth'},{from:'depth',to:'s1'},{from:'depth',to:'s2'},{from:'depth',to:'s3'},{from:'s1',to:'pub'},{from:'s2',to:'pub'},{from:'s3',to:'pub',fail:true},{from:'pub',to:'pages'},{from:'pub',to:'dc'}],groups:[{label:'each shard: tests → flows → pages',nodes:['s1','s2','s3']}],legend:'a failing shard. The publish job runs anyway, so the failing run is the one with a report.'},
       {id:'layers',section:'architecture',title:'Layers of the Amazon (Java) framework',desc:'Each layer only talks to the layer below it: tests, flows, page objects, SafeActions, then a WebDriver that each test gets through ThreadLocal.',caption:'layers.diagram',range:'tests..driver',gap:40,nodes:[{id:'l0',label:'Tests',col:0,row:0,sub:'AmazonTests + data providers',w:190},{id:'l1',label:'Flows',col:1,row:0,sub:'shared + specialised flows',w:190},{id:'l2',label:'Page objects',col:2,row:0,sub:'locators, single-page actions',w:190},{id:'l3',label:'SafeActions',col:3,row:0,sub:'waits, retries, logging',w:190},{id:'l4',label:'WebDriver',col:4,row:0,sub:'one per test (ThreadLocal)',w:190}],edges:[{from:'l0',to:'l1'},{from:'l1',to:'l2'},{from:'l2',to:'l3'},{from:'l3',to:'l4'}]},
     ],
     tiers: [
@@ -267,14 +266,13 @@ mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml"`,
     pipelineNote:
       'CI keeps no traces or videos, because they made reports very large. A failed test keeps a failure screenshot. Locally, failures also keep a full trace and a video.',
     pipeline: [
-      { title: 'Trigger', body: 'Push or pull request to master, daily at 20:00 UTC, or a manual run.' },
-      { title: 'Typecheck', body: 'Lint and the TypeScript compiler run once, before any browser starts.' },
-      { title: 'Test', body: '4 parallel shards, 2 workers each, one retry. Each shard uploads a blob report and Allure results.', fan: ['shard 1/4', 'shard 2/4', 'shard 3/4', 'shard 4/4'] },
-      { title: 'Merge reports', body: 'Shard results become one Playwright HTML report and one Allure report.' },
-      { title: 'Publish', body: 'Pushes to master, scheduled and manual runs deploy to GitHub Pages. Pull requests only build.' },
+      { title: 'Trigger', body: 'A push or pull request to master, every night at 01:53 AM IST, or a manual run. A newer push cancels the older run of the same branch.' },
+      { title: 'Lint and type check', body: 'ESLint and the TypeScript compiler run once, before any browser starts. If they fail, Discord is told and no tests run.' },
+      { title: 'Test', body: 'Four shards run at once with 2 workers each and one retry, and one failing does not cancel the others. Each announces its start on Discord and uploads a blob report and Allure results.', fan: ['shard 1/4', 'shard 2/4', 'shard 3/4', 'shard 4/4'] },
+      { title: 'Merge and publish', body: 'Runs even if a shard failed. Builds one Playwright HTML report and one Allure report with the trend history. On master they are deployed to GitHub Pages; pull requests only build them, for download from the run page.' },
+      { title: 'Notify', body: 'Discord gets the result, a link to the run and, when published, the report hub.' },
     ],
     flows: [
-      {id:'ci',section:'pipeline',title:'How an Amazon (Playwright) test run flows through CI',desc:'A push or pull request to master, a daily run at 20:00 UTC or a manual run starts the workflow. Lint and the TypeScript compiler run once. Four parallel shards with two workers each and one retry run the tests, flows and pages. Shard results are merged into one Playwright HTML report and one Allure report, which are published to GitHub Pages. Pull requests only build.',caption:'ci-pipeline.diagram',range:'trigger..publish',nodes:[{id:'trig',label:'Trigger',col:0,row:1.5,sub:'push, PR, daily 20:00 UTC, manual',w:210},{id:'tc',label:'Typecheck',col:1,row:1.5,sub:'lint + tsc, once'},{id:'s1',label:'shard 1/4',col:2,row:0,sub:'2 workers, 1 retry'},{id:'s2',label:'shard 2/4',col:2,row:1,sub:'2 workers, 1 retry'},{id:'s3',label:'shard 3/4',col:2,row:2,sub:'2 workers, 1 retry'},{id:'s4',label:'shard 4/4',col:2,row:3,sub:'2 workers, 1 retry'},{id:'merge',label:'Merge reports',col:3,row:1.5,sub:'Playwright HTML + Allure',w:170},{id:'pub',label:'GitHub Pages',col:4,row:1.5,sub:'PRs only build'}],edges:[{from:'trig',to:'tc'},{from:'tc',to:'s1'},{from:'tc',to:'s2'},{from:'tc',to:'s3'},{from:'tc',to:'s4'},{from:'s1',to:'merge'},{from:'s2',to:'merge'},{from:'s3',to:'merge'},{from:'s4',to:'merge'},{from:'merge',to:'pub'}],groups:[{label:'each shard: tests → flows → pages',nodes:['s1','s2','s3','s4']}]},
     ],
     tiers: [
       { label: 'Core', tools: [
@@ -388,18 +386,17 @@ npx playwright show-report     # open the last report`,
       { name: 'Lingua', body: 'Language detection on the extracted UI text.' },
       { name: 'Logging & reporting', body: 'Log4j2 routing logs, Extent Spark reports and Allure results.' },
     ],
-    pipelineIntro: 'One workflow runs the four test groups in parallel and publishes a single report hub.',
+    pipelineIntro: 'One workflow checks the data sheets, runs the four test groups in parallel and publishes a single report hub.',
     pipeline: [
-      { title: 'Trigger', body: 'Push, pull request, manual run or nightly CRON.' },
-      { title: 'Choose coverage', body: 'How many languages and regions a run covers is a setting, so pushes and the nightly run can use different sizes.' },
-      { title: 'Parallel shards', body: 'Each shard runs a tagged group and stores its Extent run folder and Allure results.', fan: ['side-menu-expanded', 'side-menu-collapsed', 'settings-region', 'global-filter'] },
-      { title: 'Publish', body: 'Merges Allure into one dashboard and deploys the hub with the Extent reports.' },
-      { title: 'Notify', body: 'Discord messages at start and finish, with report links.' },
+      { title: 'Trigger', body: 'A push to master, a pull request, every night at 02:07 AM IST, or a manual run.' },
+      { title: 'Offline checks', body: 'Checks the data sheets and the logic without a browser. If they fail, Discord is told and no browser tests run.' },
+      { title: 'Test', body: 'Four shards run at once, one per test group, and one failing does not cancel the others. Each announces its start on Discord and uploads its Extent run folder and Allure results before it is marked red.', fan: ['side-menu-expanded', 'side-menu-collapsed', 'settings-region', 'global-filter'] },
+      { title: 'Publish', body: 'Runs even if a shard failed. Merges the Allure results and checks that every test has a result. On master it deploys a hub page with the reports to GitHub Pages, with a red box listing any missing or failed tests.' },
+      { title: 'Notify', body: 'Discord gets the result, any problems found, a link to the run and, when published, the report hub.' },
     ],
     flows: [
       {id:'verdict',section:'architecture',title:'How a YouTube (Java) locale gets its verdict',desc:'For each language and region the framework applies the setting in a real browser, then cross-checks three signals: the visible text against the Excel expectation, the language Lingua detects in that text and the html lang attribute. All three must agree for one verdict per locale.',caption:'locale-verdict.diagram',range:'signals..verdict',nodes:[{id:'loc',label:'Locale',col:0,row:1,sub:'row from Excel matrix'},{id:'set',label:'Apply setting',col:1,row:1,sub:'in a real browser'},{id:'t',label:'Visible text',col:2,row:0,sub:'vs Excel expectation',w:190},{id:'l',label:'Detected language',col:2,row:1,sub:'Lingua on the UI text',w:190},{id:'h',label:'html lang tag',col:2,row:2,sub:'<html lang> attribute',w:190},{id:'v',label:'Verdict per locale',col:3,row:1,sub:'all three must agree',w:170,emphasis:true}],edges:[{from:'loc',to:'set'},{from:'set',to:'t'},{from:'set',to:'l'},{from:'set',to:'h'},{from:'t',to:'v'},{from:'l',to:'v'},{from:'h',to:'v'}]},
       {id:'layers',section:'architecture',title:'Layers of the YouTube (Java) framework',desc:'Each layer builds on the one below it: YtMasterTests, BaseTest, page objects, SafeActions, then driver and utilities.',caption:'layers.diagram',range:'tests..driver',gap:40,nodes:[{id:'l0',label:'YtMasterTests',col:0,row:0,sub:'retry analyzers, suites',w:190},{id:'l1',label:'BaseTest',col:1,row:0,sub:'setup, driver, listener',w:190},{id:'l2',label:'Page objects',col:2,row:0,sub:'YtLandingPage, YtInnerPage',w:190},{id:'l3',label:'SafeActions',col:3,row:0,sub:'retries, JS click, refresh',w:190},{id:'l4',label:'Driver & utilities',col:4,row:0,sub:'DriverManager, ConfigManager',w:190}],edges:[{from:'l0',to:'l1'},{from:'l1',to:'l2'},{from:'l2',to:'l3'},{from:'l3',to:'l4'}]},
-      {id:'ci',section:'pipeline',title:'How a YouTube (Java) test run flows through CI',desc:'A push, pull request, manual run or nightly CRON starts the workflow. How many languages and regions a run covers is a setting. Four parallel shards each run a tagged test group. A publish job merges Allure into one dashboard and deploys the hub with the Extent reports to GitHub Pages, and Discord messages announce the start and finish.',caption:'ci-pipeline.diagram',range:'trigger..publish',nodes:[{id:'trig',label:'Trigger',col:0,row:1.5,sub:'push · PR · manual · CRON',w:190},{id:'cov',label:'Choose coverage',col:1,row:1.5,sub:'languages per run'},{id:'s1',label:'side-menu-expanded',col:2,row:0,sub:'tagged test group',w:210},{id:'s2',label:'side-menu-collapsed',col:2,row:1,sub:'tagged test group',w:210},{id:'s3',label:'settings-region',col:2,row:2,sub:'tagged test group',w:210},{id:'s4',label:'global-filter',col:2,row:3,sub:'tagged test group',w:210},{id:'pub',label:'Publish',col:3,row:1.5,sub:'merge Allure, Extent hub',w:170},{id:'pages',label:'GitHub Pages',col:4,row:1},{id:'dc',label:'Discord',col:4,row:2,sub:'start + finish'}],edges:[{from:'trig',to:'cov'},{from:'cov',to:'s1'},{from:'cov',to:'s2'},{from:'cov',to:'s3'},{from:'cov',to:'s4'},{from:'s1',to:'pub'},{from:'s2',to:'pub'},{from:'s3',to:'pub'},{from:'s4',to:'pub'},{from:'pub',to:'pages'},{from:'pub',to:'dc'}],groups:[{label:'one shard per tagged test group',nodes:['s1','s2','s3','s4']}]},
     ],
     tiers: [
       { label: 'Core', tools: [
@@ -511,15 +508,14 @@ mvn clean test -Dgroups=lingua               # detection tests only`,
     ],
     pipelineIntro: 'Keys in the run config that end in CI apply to scheduled runs, so the same code covers a quick push and a thorough night.',
     pipeline: [
-      { title: 'Trigger', body: 'Push or pull request to main or master, a manual run, or nightly at 20:00 UTC (01:30 IST).' },
-      { title: 'Configure', body: 'The nightly run sets IS_CRON=true so the tests read the scheduled config.' },
-      { title: 'Test', body: '4 shards, each uploading a blob report and Allure results. One retry on CI.', fan: ['shard 1/4', 'shard 2/4', 'shard 3/4', 'shard 4/4'] },
-      { title: 'Merge', body: 'One Playwright HTML report, and one Allure report built from every shard.' },
-      { title: 'Publish', body: 'Pushes, manual and nightly runs deploy to GitHub Pages. Pull requests only build.' },
+      { title: 'Trigger', body: 'A push or pull request to main or master, every night at 02:07 AM IST, or a manual run. A newer run on the same branch cancels the older one.' },
+      { title: 'Offline checks', body: 'Tests the safety layers and data files on small fake pages, with no YouTube. If they fail, Discord is told and nothing else runs.' },
+      { title: 'Test', body: 'Four shards run at once, and one failing does not cancel the others. Each announces its start on Discord and uploads a blob report and Allure results. The nightly run reads its own run sizes.', fan: ['shard 1/4', 'shard 2/4', 'shard 3/4', 'shard 4/4'] },
+      { title: 'Merge and publish', body: 'Runs even if a shard failed. Builds one Playwright report and one Allure report and checks that every test has a result. On master they are deployed to GitHub Pages, with a red box listing any missing or failed tests.' },
+      { title: 'Notify', body: 'Discord gets the result, any problems found, a link to the run and, when published, the report hub.' },
     ],
     flows: [
       {id:'verdict',section:'architecture',title:'How a YouTube (Playwright) language gets its result',desc:'For each language row from the JSON data the test selects the language and waits for the reload, then checks the visible text against the expected JSON, the language eld detects in that text and the html lang value. Soft assertions record every wrong language and the loop continues.',caption:'locale-verdict.diagram',range:'signals..verdict',nodes:[{id:'loc',label:'Language row',col:0,row:1,sub:'from JSON data'},{id:'set',label:'Select language',col:1,row:1,sub:'wait for the reload'},{id:'t',label:'Visible text',col:2,row:0,sub:'vs expected JSON',w:190},{id:'l',label:'Detected language',col:2,row:1,sub:'eld on the UI text',w:190},{id:'h',label:'html lang value',col:2,row:2,sub:'the page lang tag',w:190},{id:'v',label:'Result per language',col:3,row:1,sub:'soft: loop continues',w:170,emphasis:true}],edges:[{from:'loc',to:'set'},{from:'set',to:'t'},{from:'set',to:'l'},{from:'set',to:'h'},{from:'t',to:'v'},{from:'l',to:'v'},{from:'h',to:'v'}]},
-      {id:'ci',section:'pipeline',title:'How a YouTube (Playwright) test run flows through CI',desc:'A push or pull request to main or master, a manual run, or the nightly run at 20:00 UTC starts the workflow. The nightly run sets IS_CRON so the tests read the scheduled config. Four shards run with one retry on CI, each uploading a blob report and Allure results. Shards are merged into one Playwright HTML report and one Allure report, published to GitHub Pages. Pull requests only build.',caption:'ci-pipeline.diagram',range:'trigger..publish',nodes:[{id:'trig',label:'Trigger',col:0,row:1.5,sub:'push / PR, manual, nightly 20:00 UTC',w:230},{id:'cfg',label:'Configure',col:1,row:1.5,sub:'nightly sets IS_CRON',w:170},{id:'s1',label:'shard 1/4',col:2,row:0,sub:'1 retry on CI'},{id:'s2',label:'shard 2/4',col:2,row:1,sub:'1 retry on CI'},{id:'s3',label:'shard 3/4',col:2,row:2,sub:'1 retry on CI'},{id:'s4',label:'shard 4/4',col:2,row:3,sub:'1 retry on CI'},{id:'merge',label:'Merge',col:3,row:1.5,sub:'one HTML + one Allure',w:170},{id:'pub',label:'GitHub Pages',col:4,row:1.5,sub:'PRs only build'}],edges:[{from:'trig',to:'cfg'},{from:'cfg',to:'s1'},{from:'cfg',to:'s2'},{from:'cfg',to:'s3'},{from:'cfg',to:'s4'},{from:'s1',to:'merge'},{from:'s2',to:'merge'},{from:'s3',to:'merge'},{from:'s4',to:'merge'},{from:'merge',to:'pub'}],groups:[{label:'each shard: blob report + Allure',nodes:['s1','s2','s3','s4']}]},
     ],
     tiers: [
       { label: 'Core', tools: [
